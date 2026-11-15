@@ -1,0 +1,623 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Are we active in the church, or converted to Christ? · 우리는 교회에서 활동하고 있는가, 아니면 그리스도께로 개심했는가?</title>
+<script>
+/* Set theme + font choices before first paint (no flash). Saved choice wins; theme else follows device. */
+(function () {
+  var d = document.documentElement;
+  try {
+    var t = localStorage.getItem("talkTheme");
+    if (!t) t = (window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches) ? "dark" : "light";
+    if (t === "dark") d.classList.add("dark");
+  } catch (e) {}
+  // Which languages are checked. Pre-paint so there's no flash of hidden text.
+  try {
+    var a = JSON.parse(localStorage.getItem("talkLangs"));
+    if (!Array.isArray(a) || !a.length) a = ["en", "ko"];
+    ["en", "ko", "zh", "th", "de"].forEach(function (l) { if (a.indexOf(l) !== -1) d.classList.add("show-" + l); });
+  } catch (e) { d.classList.add("show-en"); d.classList.add("show-ko"); }
+})();
+</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,300..700&family=Source+Serif+4:ital,opsz,wght@0,8..60,400..600;1,8..60,400..600&family=Gowun+Batang:wght@400;700&family=Noto+Serif+SC:wght@400;600&family=Noto+Serif+Thai:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root {
+  --paper: #F5EFE3;
+  --paper-edge: #ECE4D2;
+  --card: #FBF7EE;
+  --ink: #1B1915;
+  --ink-soft: #3D362D;
+  --gold: #9B7230;
+  --gold-soft: #C9A969;
+  --crimson: #8A2E2E;
+  --muted: #6E5F4E;
+  --hairline: #D9CFB9;
+}
+/* Warm dark theme — overrides the same variables so everything below adapts. */
+html.dark {
+  --paper: #17140F;
+  --paper-edge: #201C16;
+  --card: #221E17;
+  --ink: #EDE6D6;
+  --ink-soft: #C7BBA4;
+  --gold: #D2B173;
+  --gold-soft: #8A6A33;
+  --crimson: #D98A7B;
+  --muted: #9B8C77;
+  --hairline: #38312A;
+}
+* { box-sizing: border-box; }
+html, body {
+  margin: 0; padding: 0;
+  background: var(--paper);
+  color: var(--ink);
+  font-family: "Source Serif 4", Georgia, serif;
+  font-size: 18px; line-height: 1.62;
+  font-feature-settings: "liga", "kern";
+  /* defensive: never let a long token force sideways scroll */
+  overflow-wrap: break-word; word-wrap: break-word;
+}
+body {
+  background:
+    radial-gradient(circle at 15% 6%, var(--paper-edge) 0%, transparent 42%),
+    radial-gradient(circle at 85% 94%, var(--paper-edge) 0%, transparent 48%),
+    var(--paper);
+  min-height: 100vh;
+}
+.ko { font-family: "Gowun Batang", "Source Serif 4", serif; }
+/* Korean breaks between words, never inside one. Without this the browser is free to break
+   between any two syllable blocks, and a page read on 2026-09-18 found 은혜 split across two
+   lines in a title and 집중했더라면 split in the body. Thai has no spaces between words at all,
+   so it keeps the browser's own rule. Chinese had the same rule until a page read on 2026-09-19
+   found what it does there: a Chinese clause has no spaces, so keep-all makes the whole clause
+   one word, the emergency break then lands anywhere, and a phone-width page showed a comma alone
+   on a line and "RMN" cut in half. Chinese breaks between characters and keeps its punctuation
+   off the start of a line, which is what strict line-breaking asks for. */
+.ko { word-break: keep-all; }
+.zh { word-break: normal; line-break: strict; }
+
+/* Extra reading-aid language layers (Simplified Chinese, Thai). Opt-in (their
+   checkboxes start off), so the pulpit KO/EN experience is unchanged. Present only
+   on talks that carry a `zh` / `th` field. */
+.zh { font-family: "Noto Serif SC", "Source Serif 4", serif; }
+.th { font-family: "Noto Serif Thai", "Source Serif 4", serif; line-height: 1.9; }
+.de { font-family: "Source Serif 4", serif; }
+.pair .zh, .pair .th, .pair .de { margin: 0.5rem 0 0; color: var(--ink); }
+.talk-h .zh {
+  font-family: "Noto Serif SC", "Fraunces", Georgia, serif; font-weight: 600;
+  font-size: 1.3rem; margin: 0.25rem 0 0; color: var(--ink);
+}
+.talk-h .th {
+  font-family: "Noto Serif Thai", "Fraunces", Georgia, serif; font-weight: 600;
+  font-size: 1.2rem; margin: 0.25rem 0 0; color: var(--ink);
+}
+.talk-h .de {
+  font-family: "Source Serif 4", "Fraunces", Georgia, serif; font-weight: 600;
+  font-size: 1.2rem; margin: 0.25rem 0 0; color: var(--ink);
+}
+.pair.cite .zh, .pair.cite .th, .pair.cite .de {
+  border-left: 2px solid var(--gold); padding: 0.1rem 0 0.1rem 1.1rem;
+  color: var(--ink-soft); font-style: normal;
+}
+
+/* Reading column: a max-width that simply shrinks to fit a phone. */
+.wrap { max-width: 40rem; margin: 0 auto; padding: 0 1.4rem 5rem; }
+
+header.talk-head { padding: 4rem 0 2rem; border-bottom: 1px solid var(--hairline); margin-bottom: 2.5rem; text-align: center; }
+.talk-head h1 {
+  font-family: "Fraunces", Georgia, serif;
+  font-variation-settings: "opsz" 144, "wght" 450;
+  font-size: clamp(1.9rem, 6vw, 2.9rem);
+  line-height: 1.08; letter-spacing: -0.012em;
+  margin: 0 0 1rem; color: var(--ink);
+  /* A title is short enough for the browser to weigh the whole thing, so let it. Without this the
+     Korean title of Brother Grant's talk wrapped to three lines on a phone and left its last word
+     alone on the third, which is the first thing a phone reader sees. Browsers that do not know
+     the property wrap as they did before. 2026-09-19, the proofreader's page read. */
+  text-wrap: balance;
+}
+.talk-head h1 .ko { font-weight: 500; }
+/* Title languages stack as blocks so any checkbox combination reads cleanly (no separators). */
+.talk-head h1 .en, .talk-head h1 .ko, .talk-head h1 .zh, .talk-head h1 .th, .talk-head h1 .de { display: block; }
+.talk-head .byline {
+  font-family: "Fraunces", Georgia, serif;
+  font-size: 0.82rem; letter-spacing: 0.1em; text-transform: uppercase;
+  color: var(--muted); margin: 0;
+}
+.talk-head .rule { width: 2.5rem; height: 1px; background: var(--gold-soft); margin: 1.1rem auto 0; }
+
+/* Interleaved pair: source block, then translation block. Scripts self-distinguish.
+   Each pair is tappable — tap to highlight where you are (see script at the bottom). */
+.pair {
+  margin: 0 0 1.75rem; cursor: pointer; border-radius: 6px;
+  transition: background 0.15s;
+}
+.pair:not(.cite) { padding: 0.45rem 0 0.45rem 0.9rem; border-left: 1.5px solid transparent; }
+/* A single word alone on the last line reads as a mistake, and a list the speaker set out line by
+   line makes one every time a line is a few characters too long: at phone width three of five
+   languages left one word stranded under it. This asks the browser to avoid that where it can, and
+   changes nothing for a browser that does not know it. 2026-09-19, the proofreader's page read. */
+.pair p, blockquote p, blockquote { text-wrap: pretty; }
+.pair .src { margin: 0; color: var(--ink); }
+.pair .tgt { margin: 0.5rem 0 0; color: var(--ink); }
+
+/* Tap-to-highlight: one pair at a time gets a rosy-clay wash (no bar — the
+   quotation bars own that gesture) so you can keep your place at a glance. */
+.pair.current { background: color-mix(in srgb, var(--crimson) 13%, var(--paper)); }
+
+/* Turn marker — each packet is one spoken turn in the live alternating reading.
+   The number is what the readers call out to stay synced. */
+.turn {
+  display: block; font-family: "Fraunces", Georgia, serif; font-weight: 500;
+  font-size: 0.64rem; letter-spacing: 0.05em; color: var(--muted); opacity: 0.7;
+  margin: 0 0 0.3rem;
+}
+
+/* Subtle pair grouping: when both EN and KO are showing, a faint spine ties each
+   pair into one unit so a reader following along never loses which line matches which. */
+html.show-en.show-ko .pair:not(.cite) {
+  border-left-color: color-mix(in srgb, var(--hairline) 55%, var(--paper));
+  margin-bottom: 2rem;
+}
+
+/* Headings inside the talk */
+.talk-h { margin: 2.75rem 0 1.25rem; }
+.talk-h .src {
+  font-family: "Fraunces", Georgia, serif; font-variation-settings: "opsz" 40, "wght" 550;
+  font-size: 1.3rem; margin: 0; color: var(--ink);
+}
+.talk-h .tgt {
+  font-family: "Fraunces", Georgia, serif; font-variation-settings: "opsz" 40, "wght" 550;
+  font-size: 1.3rem; margin: 0.25rem 0 0; color: var(--ink);
+}
+
+/* Citations (scripture / prophet / hymn) — set apart, official text */
+.pair.cite { margin: 1.75rem 0; }
+.pair.cite blockquote {
+  border-left: 2px solid var(--gold); padding: 0.1rem 0 0.1rem 1.1rem;
+  color: var(--ink-soft); font-style: italic;
+}
+/* The lead-in is the SPEAKER's own sentence, not part of the quotation, so it is set
+   like the rest of his prose. It used to inherit the citation italic because it carries
+   the same .src/.tgt language classes as the block beside it (Matt, 2026-08-16). */
+.pair.cite .lead {
+  font-style: normal; color: var(--ink);
+  border-left: none; padding: 0; margin: 0 0 0.35rem;
+}
+.pair.cite cite {
+  display: block; margin-top: 0.35rem; font-style: normal;
+  font-family: "Fraunces", Georgia, serif; font-size: 0.72rem;
+  letter-spacing: 0.1em; text-transform: uppercase; color: var(--muted);
+}
+
+/* Flagged passage — surfaced, never hidden */
+.flag {
+  display: inline-block; vertical-align: super; font-size: 0.62em;
+  color: var(--crimson); text-decoration: none; margin-left: 0.15em; font-weight: 600;
+}
+.notes {
+  margin-top: 3.5rem; padding-top: 1.4rem; border-top: 1px solid var(--hairline);
+  font-size: 0.86rem; color: var(--muted);
+}
+.notes h2 {
+  font-family: "Fraunces", Georgia, serif; font-size: 0.7rem; letter-spacing: 0.16em;
+  text-transform: uppercase; color: var(--gold); margin: 0 0 0.8rem;
+}
+.notes li { margin: 0.4rem 0; }
+.notes .ref { color: var(--crimson); font-weight: 600; }
+
+footer.colophon {
+  margin-top: 3rem; font-size: 0.74rem; color: var(--muted); text-align: center;
+}
+.colophon .en, .colophon .ko, .colophon .zh, .colophon .th, .colophon .de { display: block; }
+.colophon .ko, .colophon .zh, .colophon .th, .colophon .de { margin-top: 0.15rem; }
+.feedback-btn {
+  display: inline-block; margin-bottom: 1rem; text-decoration: none;
+  font-family: "Fraunces", Georgia, serif; font-size: 0.92rem; letter-spacing: 0.02em;
+  color: #FBF7EE; background: var(--gold); border: 1.5px solid var(--gold);
+  border-radius: 999px; padding: 0.5rem 1.3rem; line-height: 1;
+  box-shadow: 0 1px 3px rgba(0,0,0,0.14);
+  transition: background 0.15s, border-color 0.15s;
+}
+.feedback-btn:hover { background: #876328; border-color: #876328; }
+@media print { .feedback-btn { display: none; } }
+
+/* ---- In-browser language toggle (view-only; the saved file is always bilingual) ---- */
+/* Sits directly under the title so a reader can't miss it; sticks to top on scroll. */
+.langbar {
+  display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 0.45rem;
+  padding: 0.75rem 0.6rem; margin: 0 -1.4rem 2.4rem;
+  background: color-mix(in srgb, var(--paper) 93%, transparent);
+  -webkit-backdrop-filter: blur(6px); backdrop-filter: blur(6px);
+  border-bottom: 1px solid var(--hairline);
+}
+.langbar button {
+  font-family: "Fraunces", Georgia, serif;
+  font-size: 0.84rem; letter-spacing: 0.03em;
+  color: var(--ink-soft); background: var(--card);
+  border: 1.5px solid var(--gold-soft); border-radius: 999px;
+  padding: 0.45rem 1.15rem; cursor: pointer; line-height: 1;
+  transition: color 0.15s, background 0.15s, border-color 0.15s;
+}
+.langbar button:hover { border-color: var(--gold); color: var(--ink); }
+.langbar button[aria-pressed="true"] {
+  color: #FBF7EE; background: var(--gold); border-color: var(--gold);
+  font-weight: 600; box-shadow: 0 1px 3px rgba(0,0,0,0.14);
+}
+.langbar button[data-lang="ko"] { font-family: "Noto Serif KR", serif; }
+.langbar button[data-lang="zh"] { font-family: "Noto Serif SC", serif; }
+.langbar button[data-lang="th"] { font-family: "Noto Serif Thai", serif; }
+
+/* In dark mode the gold is light, so put dark text on the filled buttons. */
+html.dark .langbar button[aria-pressed="true"] { color: #17140F; }
+html.dark .feedback-btn { color: #17140F; }
+html.dark .feedback-btn:hover { background: var(--gold-soft); border-color: var(--gold-soft); color: #EDE6D6; }
+
+/* ---- Text-size control ----
+   Everything on the page is sized in rem, so bumping the ROOT font-size reflows
+   the text larger and the reading column stays inside the screen — unlike pinch-
+   zoom, which scales the whole layout and pushes it off the edge of a phone. */
+.langbar .sep { align-self: stretch; width: 1px; background: var(--hairline); margin: 0.1rem 0.25rem; }
+.langbar button[data-size] {
+  font-family: "Fraunces", Georgia, serif; line-height: 1;
+  padding: 0.3rem 0.7rem; color: var(--ink-soft);
+}
+.langbar button[data-size="md"] { font-size: 0.8rem; }
+.langbar button[data-size="lg"] { font-size: 1rem; }
+.langbar button[data-size="xl"] { font-size: 1.25rem; }
+/* Keep the three size buttons together on their own row so they never wrap apart. */
+.langbar .sizegroup {
+  flex-basis: 100%; display: flex; flex-wrap: nowrap;
+  align-items: center; justify-content: center; gap: 0.45rem;
+}
+
+/* Light/dark slide switch (sun ⇄ moon). */
+.langbar .theme-switch {
+  position: relative; flex: 0 0 auto; width: 3.1rem; height: 1.65rem; padding: 0;
+  background: var(--card); border: 1.5px solid var(--gold-soft); border-radius: 999px;
+  cursor: pointer; transition: background 0.15s, border-color 0.15s;
+}
+.langbar .theme-switch .knob {
+  position: absolute; top: 50%; left: 0.16rem; transform: translateY(-50%);
+  width: 1.25rem; height: 1.25rem; border-radius: 50%; background: var(--gold);
+  display: flex; align-items: center; justify-content: center;
+  transition: left 0.18s ease, background 0.18s;
+}
+.langbar .theme-switch .knob svg { width: 0.82rem; height: 0.82rem; }
+.langbar .theme-switch .ic-sun { display: block; color: var(--card); }
+.langbar .theme-switch .ic-moon { display: none; color: var(--paper); }
+.langbar .theme-switch[aria-checked="true"] .knob { left: calc(100% - 1.41rem); background: var(--ink-soft); }
+.langbar .theme-switch[aria-checked="true"] .ic-sun { display: none; }
+.langbar .theme-switch[aria-checked="true"] .ic-moon { display: block; }
+body { font-size: 1rem; }          /* inherit the (scalable) root size instead of a fixed px */
+html.text-lg { font-size: 21px; }  /* "Larger"  */
+html.text-xl { font-size: 25px; }  /* "Largest" */
+
+/* Per-language visibility: each language shows only when its checkbox is on
+   (html gets show-en / show-ko / show-zh). Any combination is allowed; Chinese
+   starts off. Classes live on <html> so they apply pre-paint (no flash). */
+html:not(.show-en) .en { display: none; }
+html:not(.show-ko) .ko { display: none; }
+html:not(.show-zh) .zh { display: none; }
+html:not(.show-th) .th { display: none; }
+html:not(.show-de) .de { display: none; }
+
+@media print { .langbar { display: none; } }
+</style>
+</head>
+<body>
+<div class="wrap">
+<header class="talk-head">
+  <h1><span class="en">Are we active in the church, or converted to Christ?</span><span class="ko">우리는 교회에서 활동하고 있는가, 아니면 그리스도께로 개심했는가?</span></h1>
+  <p class="byline">Aven Oh &nbsp;·&nbsp; 15 November 2026</p>
+  <div class="rule"></div>
+</header>
+
+<nav class="langbar" aria-label="Reading options">
+  <button type="button" data-lang="en" aria-pressed="true">English</button>
+  <button type="button" data-lang="ko" aria-pressed="true">한국어</button>
+  <button type="button" data-lang="zh" aria-pressed="false" hidden>中文</button>
+  <button type="button" data-lang="th" aria-pressed="false" hidden>ไทย</button>
+  <button type="button" data-lang="de" aria-pressed="false" hidden>Deutsch</button>
+  <span class="sep" aria-hidden="true"></span>
+  <button type="button" data-theme class="theme-switch" role="switch" aria-checked="false" aria-label="Toggle dark mode">
+    <span class="knob" aria-hidden="true">
+      <svg class="ic-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="12" cy="12" r="4.2"/><path d="M12 1.6v2.2M12 20.2v2.2M1.6 12h2.2M20.2 12h2.2M4.6 4.6l1.6 1.6M17.8 17.8l1.6 1.6M19.4 4.6l-1.6 1.6M6.2 17.8l-1.6 1.6"/></svg>
+      <svg class="ic-moon" viewBox="0 0 24 24" fill="currentColor"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg>
+    </span>
+  </button>
+  <span class="sizegroup">
+    <button type="button" data-size="md" aria-pressed="true" aria-label="Normal text size">A</button>
+    <button type="button" data-size="lg" aria-pressed="false" aria-label="Larger text size">A</button>
+    <button type="button" data-size="xl" aria-pressed="false" aria-label="Largest text size">A</button>
+  </span>
+</nav>
+
+<main>
+  <div class="pair">
+    <span class="turn">1</span>
+    <p class="src en">My topic is: are we active in the church, or converted to Christ?</p>
+    <p class="tgt ko">제 주제는 “우리는 교회에서 활동하고 있는가, 아니면 그리스도께로 개심했는가?”입니다.</p>
+  </div>
+
+  <div class="pair">
+    <span class="turn">2</span>
+    <p class="src en">When I got this topic, I wondered, what even is being converted to Christ? Isn’t it just doing your calling, showing up every week, and trying to be “better”? I thought so.</p>
+    <p class="tgt ko">이 주제를 받았을 때, 그리스도께로 개심한다는 게 대체 뭘까 하는 생각이 들었습니다. 그냥 맡은 부름을 다하고, 매주 교회에 나오고, 좀 더 ‘나아지려고’ 애쓰는 거 아닌가? 저는 그렇게 생각했습니다.</p>
+  </div>
+
+  <div class="pair cite">
+    <span class="turn">3</span>
+    <p class="lead src en">But as I researched, I found that conversion isn’t a checklist or a single event. In “Converted unto the Lord,” Elder David A. Bednar taught,</p>
+    <blockquote class="src en">“Consistently being true to the gospel is the essence of conversion.”</blockquote>
+    <p class="lead tgt ko">그런데 자료를 찾아보면서, 개심은 체크리스트도 아니고 한 번으로 끝나는 사건도 아니라는 것을 알게 되었습니다. 데이비드 에이 베드나 장로님께서는 「주께로 돌이켰고」라는 말씀에서 이렇게 가르치셨습니다.</p>
+    <blockquote class="tgt ko">“복음에 꾸준히 충실할 것은 개심의 본질입니다.”</blockquote>
+  </div>
+
+  <div class="pair">
+    <span class="turn">4</span>
+    <p class="src en">Being active in the church and having a testimony are important, but conversion comes when you diligently keep true to the gospel, even when no one is watching.</p>
+    <p class="tgt ko">교회에서 활동하는 것도, 간증이 있는 것도 중요하지만, 개심은 부지런히 복음에 충실할 때 이루어집니다. 아무도 보지 않을 때에도 말입니다.</p>
+  </div>
+
+  <div class="pair">
+    <span class="turn">5</span>
+    <p class="src en">Unfortunately, being true when no one’s watching doesn’t always happen, in our gospel lives or anywhere else. Here’s one example.</p>
+    <p class="tgt ko">안타깝게도 복음 생활에서든 그 밖의 어디에서든, 아무도 보지 않을 때에도 늘 충실한 것은 아닙니다. 한 가지 예를 들어 보겠습니다.</p>
+  </div>
+
+  <div class="pair">
+    <span class="turn">6</span>
+    <p class="src en">In the 2000s and 2010s, Volkswagen introduced a line of efficient, powerful, “clean” diesel cars. In November 2008, the 2009 Jetta TDI was named Green Car of the Year at the Los Angeles Auto Show, the first diesel ever to win.</p>
+    <p class="tgt ko">2000년대와 2010년대에 폭스바겐은 연비도 좋고 힘도 좋은 클린 디젤 차량을 잇달아 내놓았습니다. 2008년 11월에는 2009년형 제타 TDI가 로스앤젤레스 오토쇼에서 ‘올해의 그린카’로 선정되었는데, 디젤 차로는 사상 처음이었습니다.</p>
+  </div>
+
+  <div class="pair">
+    <span class="turn">7</span>
+    <p class="src en">But researchers at West Virginia University tested whether the cars behaved the same on the road as they did in the lab. They didn’t.</p>
+    <p class="tgt ko">하지만 웨스트버지니아 대학교 연구진은 이 차들이 실제 도로에서도 검사 때와 똑같이 작동하는지 확인해 보았습니다. 그렇지 않았습니다.</p>
+  </div>
+
+  <div class="pair">
+    <span class="turn">8</span>
+    <p class="src en">The cars could detect when they were being tested and switch to a “clean” mode that would pass. On the road, they released up to 40 times the legal limit of nitrogen oxides.</p>
+    <p class="tgt ko">이 차들은 검사를 받고 있다는 것을 감지하면, 검사를 통과할 수 있는 이른바 ‘클린’ 모드로 전환했습니다. 실제 도로에서는 법정 기준치의 최대 40배에 달하는 질소산화물을 내뿜었습니다.</p>
+  </div>
+
+  <div class="pair">
+    <span class="turn">9</span>
+    <p class="src en">When it became public in September 2015, the CEO resigned within days. The software turned out to be in about 11 million vehicles worldwide, and VW spent nearly 15 billion dollars settling cases in the U.S. alone.</p>
+    <p class="tgt ko">2015년 9월 이 사실이 알려지자, CEO는 며칠 만에 사임했습니다. 문제의 소프트웨어는 전 세계 약 1,100만 대의 차량에 들어 있었던 것으로 드러났고, 폭스바겐은 미국에서만 소송을 합의로 마무리하는 데 거의 150억 달러를 썼습니다.</p>
+  </div>
+
+  <div class="pair">
+    <span class="turn">10</span>
+    <p class="src en">Volkswagen had a flaw in its design, but instead of fixing it, it focused on being seen as the perfect car.</p>
+    <p class="tgt ko">폭스바겐은 설계에 결함이 있었지만, 그 결함을 고치는 대신 완벽한 차로 보이는 데에만 집중했습니다.</p>
+  </div>
+
+  <div class="pair">
+    <span class="turn">11</span>
+    <p class="src en">I think we often do the same in our relationship with our Heavenly Father. I sure am guilty. More often than not, I show that I am of Christ instead of actually being one.</p>
+    <p class="tgt ko">저는 우리도 하나님 아버지와의 관계에서 똑같이 할 때가 많다고 생각합니다. 저부터가 그래요. 그리스도의 한 사람으로 보이기만 하고, 실제로 그런 사람은 아닐 때가 더 많습니다.</p>
+  </div>
+
+  <div class="pair">
+    <span class="turn">12</span>
+    <p class="src en">I have always had a testimony of God and the Savior’s atonement, but there have been countless times when I talked about how important scripture study or prayer is, and couldn’t remember the last time I’d done those personally.</p>
+    <p class="tgt ko">하나님과 구주의 속죄에 대한 간증은 저에게 늘 있었습니다. 하지만 경전 공부나 기도가 얼마나 중요한지 말하면서도, 정작 제가 직접 경전 공부를 하고 기도한 지 얼마나 됐는지는 기억나지 않았던 적이 셀 수 없이 많습니다.</p>
+  </div>
+
+  <div class="pair">
+    <span class="turn">13</span>
+    <p class="src en">I focused on being active, and on appearing converted, more than on actually becoming converted.</p>
+    <p class="tgt ko">저는 실제로 개심해 가는 것보다, 교회에서 활동하는 것과 개심한 것처럼 보이는 것에 더 집중했습니다.</p>
+  </div>
+
+  <div class="pair">
+    <span class="turn">14</span>
+    <p class="src en">On the other hand, I think many of us just haven’t thought about the difference.</p>
+    <p class="tgt ko">한편으로는, 우리 중 많은 사람이 그 차이를 미처 생각해 보지 못했을 뿐인 것 같습니다.</p>
+  </div>
+
+  <div class="pair">
+    <span class="turn">15</span>
+    <p class="src en">During World War II, Allied and Japanese forces built airfields on Pacific islands and flew in planes full of food, clothing, medicine, and tools.</p>
+    <p class="tgt ko">제2차 세계 대전 중에 연합군과 일본군은 태평양의 여러 섬에 비행장을 짓고, 비행기로 식량과 옷, 약품, 도구를 가득 실어 날랐습니다.</p>
+  </div>
+
+  <div class="pair">
+    <span class="turn">16</span>
+    <p class="src en">The islanders watched these strangers build runways and control towers and talk into radios, then metal birds full of supplies would land.</p>
+    <p class="tgt ko">섬 주민들은 이 낯선 사람들이 활주로와 관제탑을 짓고 무전기에 대고 말하는 것을 지켜보았습니다. 그러고 나면 물자를 가득 실은 쇠로 된 새들이 하늘에서 내려앉곤 했습니다.</p>
+  </div>
+
+  <div class="pair">
+    <span class="turn">17</span>
+    <p class="src en">After the war, the bases closed. Some communities tried to bring the planes back by imitating what they’d seen. They cleared runways, built bamboo towers, and carved wooden headsets.</p>
+    <p class="tgt ko">전쟁이 끝나자 기지들은 문을 닫았습니다. 몇몇 마을 사람들은 비행기를 다시 불러오려고 그동안 본 것을 그대로 따라 했습니다. 그들은 활주로를 닦고, 대나무 관제탑을 세우고, 나무를 깎아 헤드셋을 만들었습니다.</p>
+  </div>
+
+  <div class="pair">
+    <span class="turn">18</span>
+    <p class="src en">They had the visible forms right, but not the system underneath. Planes land because of supply chains, factories, radar, trained pilots, and a military logistics operation. A bamboo tower can’t do that.</p>
+    <p class="tgt ko">눈에 보이는 겉모습은 제대로 갖추었지만, 그 밑바탕에 있는 시스템은 갖추지 못했습니다. 비행기가 착륙하는 것은 공급망과 공장, 레이더, 훈련받은 조종사, 그리고 군의 병참 작전이 있기 때문입니다. 대나무 관제탑으로는 안 됩니다.</p>
+  </div>
+
+  <div class="pair">
+    <span class="turn">19</span>
+    <p class="src en">We can do the same.</p>
+    <p class="tgt ko">우리도 똑같이 할 수 있습니다.</p>
+  </div>
+
+  <div class="pair">
+    <span class="turn">20</span>
+    <p class="src en">Attending, serving, saying the right words, and carrying a temple recommend are the runway and headset, but real conversion is what actually makes the planes land.</p>
+    <p class="tgt ko">모임에 참석하고, 봉사하고, 마땅히 해야 할 말을 하고, 성전 추천서를 소지하는 것은, 말하자면 활주로와 헤드셋입니다. 하지만 실제로 비행기를 착륙하게 하는 것은 참된 개심입니다.</p>
+  </div>
+
+  <div class="pair">
+    <span class="turn">21</span>
+    <p class="src en">You can build everything on the outside and still be missing the power that makes it work. That’s what I take from Elder Bednar’s point about being converted to the Lord, and not to the programs.</p>
+    <p class="tgt ko">겉으로는 모든 것을 다 지어 놓고도, 정작 그것이 돌아가게 하는 힘은 빠져 있을 수 있습니다. 베드나 장로님께서 교회의 프로그램이 아니라 주님께로 개심해야 한다고 하신 말씀을 저는 바로 이런 의미로 이해합니다.</p>
+  </div>
+
+  <div class="pair">
+    <span class="turn">22</span>
+    <p class="src en">I’m not saying being active is unnecessary. Planes still need runways, and cars still need to pass inspection. We likewise need a community where we can live and show our beliefs.</p>
+    <p class="tgt ko">교회에서 활동하는 것이 필요 없다는 말은 아닙니다. 비행기에는 여전히 활주로가 필요하고, 자동차도 검사는 통과해야 합니다. 마찬가지로 우리에게도 신앙대로 살고 그 신앙을 나눌 수 있는 공동체가 필요합니다.</p>
+  </div>
+
+  <div class="pair">
+    <span class="turn">23</span>
+    <p class="src en">But being active is one part of the puzzle, and it’s incomplete without constant effort to be converted outside of church.</p>
+    <p class="tgt ko">하지만 교회에서 활동하는 것은 퍼즐의 한 조각일 뿐이고, 교회 밖에서도 개심하려고 끊임없이 노력하지 않으면 그 퍼즐은 완성되지 않습니다.</p>
+  </div>
+
+  <div class="pair">
+    <span class="turn">24</span>
+    <p class="src en">I don’t want to be like a car that only passes the inspection, or a bamboo tower with no planes.</p>
+    <p class="tgt ko">저는 검사만 통과하는 차나, 비행기가 오지 않는 대나무 관제탑 같은 사람이 되고 싶지 않습니다.</p>
+  </div>
+
+  <div class="pair cite">
+    <span class="turn">25</span>
+    <p class="lead src en">So this week, I’m going to do one thing nobody sees, my own scripture study and prayer. Amulek taught us to pour out our souls</p>
+    <blockquote class="src en">“in your closets, and your secret places, and in your wilderness.”</blockquote>
+    <p class="lead tgt ko">그래서 이번 주에는 아무도 보지 않는 한 가지, 바로 개인 경전 공부와 기도를 하려고 합니다. 앰율레크는 우리에게</p>
+    <blockquote class="tgt ko">“너희의 골방과 너희의 은밀한 장소에서 또 너희의 광야에서” 영혼을 쏟아 내라고 가르쳤습니다.</blockquote>
+  </div>
+
+  <div class="pair">
+    <span class="turn">26</span>
+    <p class="src en">I invite you to do the same. Ask yourself, where is my ‘test mode’ different from my ‘road mode’? Then take one small step toward closing that gap.</p>
+    <p class="tgt ko">여러분께도 똑같이 해 보시기를 권유합니다. 스스로에게 물어보십시오. 나의 ‘검사 모드’는 ‘도로 모드’와 어디가 다른가? 그리고 그 차이를 좁히는 작은 한 걸음을 내디뎌 보십시오.</p>
+  </div>
+
+  <div class="pair">
+    <span class="turn">27</span>
+    <p class="src en">I know that Christ can bring about that change when we let him.</p>
+    <p class="tgt ko">저는 우리가 그리스도께 마음을 열 때 그분께서 그 변화를 이루어 주실 수 있다는 것을 압니다.</p>
+  </div>
+</main>
+
+
+
+<footer class="colophon">
+  <a class="feedback-btn" href="https://forms.gle/i8CmV68v1TwqLGNd6" target="_blank" rel="noopener">Feedback · 의견 보내기</a>
+  <p style="margin:0;"><span class="en">Translated by AI. Use the feedback button to recommend corrections.</span><span class="ko">AI 번역입니다. 수정 사항은 의견 버튼으로 알려 주세요.</span></p>
+</footer>
+</div>
+<script>
+// Language view toggle. Adds a class to <body>; never alters saved content.
+// Preference is remembered in localStorage (per-browser), not written to the file.
+(function () {
+  var bar = document.querySelector(".langbar");
+  if (!bar) return;
+  var btns = bar.querySelectorAll("button[data-lang]");
+  var docEl = document.documentElement;
+  // Feedback link label follows the checked languages.
+  var FB = { en: "Feedback", ko: "의견 보내기", zh: "意见反馈", th: "แสดงความคิดเห็น", de: "Rückmeldung" };
+  var fbBtn = document.querySelector(".feedback-btn");
+  // Reveal an extra-language checkbox only when this talk carries that content.
+  var hasZh = !!document.querySelector("main .zh");
+  var zhBtn = bar.querySelector('button[data-lang="zh"]');
+  if (zhBtn && hasZh) zhBtn.hidden = false;
+  var hasTh = !!document.querySelector("main .th");
+  var thBtn = bar.querySelector('button[data-lang="th"]');
+  if (thBtn && hasTh) thBtn.hidden = false;
+  var hasDe = !!document.querySelector("main .de");
+  var deBtn = bar.querySelector('button[data-lang="de"]');
+  if (deBtn && hasDe) deBtn.hidden = false;
+
+  // Each language is an independent checkbox; any combination may show. At least one
+  // stays on. Native labels (English / 한국어 / 中文 / ไทย) so no one needs language codes.
+  var LANGS = ["en", "ko", "zh", "th", "de"];
+  function apply(active) {
+    LANGS.forEach(function (l) {
+      var on = active.indexOf(l) !== -1;
+      docEl.classList.toggle("show-" + l, on);
+      var b = bar.querySelector('button[data-lang="' + l + '"]');
+      if (b) b.setAttribute("aria-pressed", on ? "true" : "false");
+    });
+    if (fbBtn) {
+      fbBtn.textContent = LANGS
+        .filter(function (l) { return active.indexOf(l) !== -1; })
+        .map(function (l) { return FB[l]; })
+        .join(" · ");
+    }
+    try { localStorage.setItem("talkLangs", JSON.stringify(active)); } catch (e) {}
+  }
+  var active;
+  try { active = JSON.parse(localStorage.getItem("talkLangs")); } catch (e) {}
+  if (!Array.isArray(active) || !active.length) active = ["en", "ko"];
+  active = active.filter(function (l) {
+    return LANGS.indexOf(l) !== -1 && (l !== "zh" || hasZh) && (l !== "th" || hasTh) && (l !== "de" || hasDe);
+  });
+  if (!active.length) active = ["en", "ko"];
+  apply(active);
+  btns.forEach(function (b) {
+    b.addEventListener("click", function () {
+      var l = b.dataset.lang, i = active.indexOf(l);
+      if (i === -1) active.push(l);
+      else if (active.length > 1) active.splice(i, 1); // never turn the last one off
+      apply(active);
+    });
+  });
+
+  // Text-size toggle. Scales the root font-size; everything else is in rem.
+  var sizeBtns = bar.querySelectorAll("button[data-size]");
+  function applySize(size) {
+    document.documentElement.classList.remove("text-lg", "text-xl");
+    if (size === "lg") document.documentElement.classList.add("text-lg");
+    else if (size === "xl") document.documentElement.classList.add("text-xl");
+    sizeBtns.forEach(function (b) {
+      b.setAttribute("aria-pressed", b.dataset.size === size ? "true" : "false");
+    });
+    try { localStorage.setItem("talkSize", size); } catch (e) {}
+  }
+  sizeBtns.forEach(function (b) {
+    b.addEventListener("click", function () { applySize(b.dataset.size); });
+  });
+  var savedSize = "md";
+  try { savedSize = localStorage.getItem("talkSize") || "md"; } catch (e) {}
+  applySize(savedSize);
+
+  // Light/dark toggle. The <head> script already set the class pre-paint; here we
+  // sync the button label and let the reader flip it. Choice is remembered per browser.
+  var themeBtn = bar.querySelector("[data-theme]");
+  function applyTheme(mode) {
+    var dark = mode === "dark";
+    document.documentElement.classList.toggle("dark", dark);
+    if (themeBtn) themeBtn.setAttribute("aria-checked", dark ? "true" : "false");
+    try { localStorage.setItem("talkTheme", mode); } catch (e) {}
+  }
+  if (themeBtn) {
+    themeBtn.addEventListener("click", function () {
+      applyTheme(document.documentElement.classList.contains("dark") ? "light" : "dark");
+    });
+  }
+  applyTheme(document.documentElement.classList.contains("dark") ? "dark" : "light");
+})();
+
+// Tap a paragraph to highlight where you are. One at a time; tap it again to clear.
+// Helps everyone keep their place — congregation following along and the pulpit readers.
+(function () {
+  var main = document.querySelector("main");
+  if (!main) return;
+  main.addEventListener("click", function (e) {
+    if (e.target.closest("a")) return; // let links (flag refs) work normally
+    var pair = e.target.closest(".pair");
+    if (!pair || !main.contains(pair)) return;
+    var wasCurrent = pair.classList.contains("current");
+    main.querySelectorAll(".pair.current").forEach(function (p) { p.classList.remove("current"); });
+    if (!wasCurrent) pair.classList.add("current");
+  });
+})();
+</script>
+</body>
+</html>

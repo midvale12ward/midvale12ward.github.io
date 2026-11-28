@@ -1,0 +1,639 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Why did Jesus suffer to give us eternal life? · 왜 예수님은 우리에게 영생을 주시기 위해 고통을 받으셨습니까?</title>
+<script>
+/* Set theme + font choices before first paint (no flash). Saved choice wins; theme else follows device. */
+(function () {
+  var d = document.documentElement;
+  try {
+    var t = localStorage.getItem("talkTheme");
+    if (!t) t = (window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches) ? "dark" : "light";
+    if (t === "dark") d.classList.add("dark");
+  } catch (e) {}
+  // Which languages are checked. Pre-paint so there's no flash of hidden text.
+  try {
+    var a = JSON.parse(localStorage.getItem("talkLangs"));
+    if (!Array.isArray(a) || !a.length) a = ["en", "ko"];
+    ["en", "ko", "zh", "th", "de"].forEach(function (l) { if (a.indexOf(l) !== -1) d.classList.add("show-" + l); });
+  } catch (e) { d.classList.add("show-en"); d.classList.add("show-ko"); }
+})();
+</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,300..700&family=Source+Serif+4:ital,opsz,wght@0,8..60,400..600;1,8..60,400..600&family=Gowun+Batang:wght@400;700&family=Noto+Serif+SC:wght@400;600&family=Noto+Serif+Thai:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root {
+  --paper: #F5EFE3;
+  --paper-edge: #ECE4D2;
+  --card: #FBF7EE;
+  --ink: #1B1915;
+  --ink-soft: #3D362D;
+  --gold: #9B7230;
+  --gold-soft: #C9A969;
+  --crimson: #8A2E2E;
+  --muted: #6E5F4E;
+  --hairline: #D9CFB9;
+}
+/* Warm dark theme — overrides the same variables so everything below adapts. */
+html.dark {
+  --paper: #17140F;
+  --paper-edge: #201C16;
+  --card: #221E17;
+  --ink: #EDE6D6;
+  --ink-soft: #C7BBA4;
+  --gold: #D2B173;
+  --gold-soft: #8A6A33;
+  --crimson: #D98A7B;
+  --muted: #9B8C77;
+  --hairline: #38312A;
+}
+* { box-sizing: border-box; }
+html, body {
+  margin: 0; padding: 0;
+  background: var(--paper);
+  color: var(--ink);
+  font-family: "Source Serif 4", Georgia, serif;
+  font-size: 18px; line-height: 1.62;
+  font-feature-settings: "liga", "kern";
+  /* defensive: never let a long token force sideways scroll */
+  overflow-wrap: break-word; word-wrap: break-word;
+}
+body {
+  background:
+    radial-gradient(circle at 15% 6%, var(--paper-edge) 0%, transparent 42%),
+    radial-gradient(circle at 85% 94%, var(--paper-edge) 0%, transparent 48%),
+    var(--paper);
+  min-height: 100vh;
+}
+.ko { font-family: "Gowun Batang", "Source Serif 4", serif; }
+/* Korean breaks between words, never inside one. Without this the browser is free to break
+   between any two syllable blocks, and a page read on 2026-09-18 found 은혜 split across two
+   lines in a title and 집중했더라면 split in the body. Thai has no spaces between words at all,
+   so it keeps the browser's own rule. Chinese had the same rule until a page read on 2026-09-19
+   found what it does there: a Chinese clause has no spaces, so keep-all makes the whole clause
+   one word, the emergency break then lands anywhere, and a phone-width page showed a comma alone
+   on a line and "RMN" cut in half. Chinese breaks between characters and keeps its punctuation
+   off the start of a line, which is what strict line-breaking asks for. */
+.ko { word-break: keep-all; }
+.zh { word-break: normal; line-break: strict; }
+
+/* Extra reading-aid language layers (Simplified Chinese, Thai). Opt-in (their
+   checkboxes start off), so the pulpit KO/EN experience is unchanged. Present only
+   on talks that carry a `zh` / `th` field. */
+.zh { font-family: "Noto Serif SC", "Source Serif 4", serif; }
+.th { font-family: "Noto Serif Thai", "Source Serif 4", serif; line-height: 1.9; }
+.de { font-family: "Source Serif 4", serif; }
+.pair .zh, .pair .th, .pair .de { margin: 0.5rem 0 0; color: var(--ink); }
+.talk-h .zh {
+  font-family: "Noto Serif SC", "Fraunces", Georgia, serif; font-weight: 600;
+  font-size: 1.3rem; margin: 0.25rem 0 0; color: var(--ink);
+}
+.talk-h .th {
+  font-family: "Noto Serif Thai", "Fraunces", Georgia, serif; font-weight: 600;
+  font-size: 1.2rem; margin: 0.25rem 0 0; color: var(--ink);
+}
+.talk-h .de {
+  font-family: "Source Serif 4", "Fraunces", Georgia, serif; font-weight: 600;
+  font-size: 1.2rem; margin: 0.25rem 0 0; color: var(--ink);
+}
+.pair.cite .zh, .pair.cite .th, .pair.cite .de {
+  border-left: 2px solid var(--gold); padding: 0.1rem 0 0.1rem 1.1rem;
+  color: var(--ink-soft); font-style: normal;
+}
+
+/* Reading column: a max-width that simply shrinks to fit a phone. */
+.wrap { max-width: 40rem; margin: 0 auto; padding: 0 1.4rem 5rem; }
+
+header.talk-head { padding: 4rem 0 2rem; border-bottom: 1px solid var(--hairline); margin-bottom: 2.5rem; text-align: center; }
+.talk-head h1 {
+  font-family: "Fraunces", Georgia, serif;
+  font-variation-settings: "opsz" 144, "wght" 450;
+  font-size: clamp(1.9rem, 6vw, 2.9rem);
+  line-height: 1.08; letter-spacing: -0.012em;
+  margin: 0 0 1rem; color: var(--ink);
+  /* A title is short enough for the browser to weigh the whole thing, so let it. Without this the
+     Korean title of Brother Grant's talk wrapped to three lines on a phone and left its last word
+     alone on the third, which is the first thing a phone reader sees. Browsers that do not know
+     the property wrap as they did before. 2026-09-19, the proofreader's page read. */
+  text-wrap: balance;
+}
+.talk-head h1 .ko { font-weight: 500; }
+/* Title languages stack as blocks so any checkbox combination reads cleanly (no separators). */
+.talk-head h1 .en, .talk-head h1 .ko, .talk-head h1 .zh, .talk-head h1 .th, .talk-head h1 .de { display: block; }
+.talk-head .byline {
+  font-family: "Fraunces", Georgia, serif;
+  font-size: 0.82rem; letter-spacing: 0.1em; text-transform: uppercase;
+  color: var(--muted); margin: 0;
+}
+.talk-head .rule { width: 2.5rem; height: 1px; background: var(--gold-soft); margin: 1.1rem auto 0; }
+
+/* Interleaved pair: source block, then translation block. Scripts self-distinguish.
+   Each pair is tappable — tap to highlight where you are (see script at the bottom). */
+.pair {
+  margin: 0 0 1.75rem; cursor: pointer; border-radius: 6px;
+  transition: background 0.15s;
+}
+.pair:not(.cite) { padding: 0.45rem 0 0.45rem 0.9rem; border-left: 1.5px solid transparent; }
+/* A single word alone on the last line reads as a mistake, and a list the speaker set out line by
+   line makes one every time a line is a few characters too long: at phone width three of five
+   languages left one word stranded under it. This asks the browser to avoid that where it can, and
+   changes nothing for a browser that does not know it. 2026-09-19, the proofreader's page read. */
+.pair p, blockquote p, blockquote { text-wrap: pretty; }
+.pair .src { margin: 0; color: var(--ink); }
+.pair .tgt { margin: 0.5rem 0 0; color: var(--ink); }
+
+/* Tap-to-highlight: one pair at a time gets a rosy-clay wash (no bar — the
+   quotation bars own that gesture) so you can keep your place at a glance. */
+.pair.current { background: color-mix(in srgb, var(--crimson) 13%, var(--paper)); }
+
+/* Turn marker — each packet is one spoken turn in the live alternating reading.
+   The number is what the readers call out to stay synced. */
+.turn {
+  display: block; font-family: "Fraunces", Georgia, serif; font-weight: 500;
+  font-size: 0.64rem; letter-spacing: 0.05em; color: var(--muted); opacity: 0.7;
+  margin: 0 0 0.3rem;
+}
+
+/* Subtle pair grouping: when both EN and KO are showing, a faint spine ties each
+   pair into one unit so a reader following along never loses which line matches which. */
+html.show-en.show-ko .pair:not(.cite) {
+  border-left-color: color-mix(in srgb, var(--hairline) 55%, var(--paper));
+  margin-bottom: 2rem;
+}
+
+/* Headings inside the talk */
+.talk-h { margin: 2.75rem 0 1.25rem; }
+.talk-h .src {
+  font-family: "Fraunces", Georgia, serif; font-variation-settings: "opsz" 40, "wght" 550;
+  font-size: 1.3rem; margin: 0; color: var(--ink);
+}
+.talk-h .tgt {
+  font-family: "Fraunces", Georgia, serif; font-variation-settings: "opsz" 40, "wght" 550;
+  font-size: 1.3rem; margin: 0.25rem 0 0; color: var(--ink);
+}
+
+/* Citations (scripture / prophet / hymn) — set apart, official text */
+.pair.cite { margin: 1.75rem 0; }
+.pair.cite blockquote {
+  border-left: 2px solid var(--gold); padding: 0.1rem 0 0.1rem 1.1rem;
+  color: var(--ink-soft); font-style: italic;
+}
+/* The lead-in is the SPEAKER's own sentence, not part of the quotation, so it is set
+   like the rest of his prose. It used to inherit the citation italic because it carries
+   the same .src/.tgt language classes as the block beside it (Matt, 2026-08-16). */
+.pair.cite .lead {
+  font-style: normal; color: var(--ink);
+  border-left: none; padding: 0; margin: 0 0 0.35rem;
+}
+.pair.cite cite {
+  display: block; margin-top: 0.35rem; font-style: normal;
+  font-family: "Fraunces", Georgia, serif; font-size: 0.72rem;
+  letter-spacing: 0.1em; text-transform: uppercase; color: var(--muted);
+}
+
+/* Flagged passage — surfaced, never hidden */
+.flag {
+  display: inline-block; vertical-align: super; font-size: 0.62em;
+  color: var(--crimson); text-decoration: none; margin-left: 0.15em; font-weight: 600;
+}
+.notes {
+  margin-top: 3.5rem; padding-top: 1.4rem; border-top: 1px solid var(--hairline);
+  font-size: 0.86rem; color: var(--muted);
+}
+.notes h2 {
+  font-family: "Fraunces", Georgia, serif; font-size: 0.7rem; letter-spacing: 0.16em;
+  text-transform: uppercase; color: var(--gold); margin: 0 0 0.8rem;
+}
+.notes li { margin: 0.4rem 0; }
+.notes .ref { color: var(--crimson); font-weight: 600; }
+
+footer.colophon {
+  margin-top: 3rem; font-size: 0.74rem; color: var(--muted); text-align: center;
+}
+.colophon .en, .colophon .ko, .colophon .zh, .colophon .th, .colophon .de { display: block; }
+.colophon .ko, .colophon .zh, .colophon .th, .colophon .de { margin-top: 0.15rem; }
+.feedback-btn {
+  display: inline-block; margin-bottom: 1rem; text-decoration: none;
+  font-family: "Fraunces", Georgia, serif; font-size: 0.92rem; letter-spacing: 0.02em;
+  color: #FBF7EE; background: var(--gold); border: 1.5px solid var(--gold);
+  border-radius: 999px; padding: 0.5rem 1.3rem; line-height: 1;
+  box-shadow: 0 1px 3px rgba(0,0,0,0.14);
+  transition: background 0.15s, border-color 0.15s;
+}
+.feedback-btn:hover { background: #876328; border-color: #876328; }
+@media print { .feedback-btn { display: none; } }
+
+/* ---- In-browser language toggle (view-only; the saved file is always bilingual) ---- */
+/* Sits directly under the title so a reader can't miss it; sticks to top on scroll. */
+.langbar {
+  display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 0.45rem;
+  padding: 0.75rem 0.6rem; margin: 0 -1.4rem 2.4rem;
+  background: color-mix(in srgb, var(--paper) 93%, transparent);
+  -webkit-backdrop-filter: blur(6px); backdrop-filter: blur(6px);
+  border-bottom: 1px solid var(--hairline);
+}
+.langbar button {
+  font-family: "Fraunces", Georgia, serif;
+  font-size: 0.84rem; letter-spacing: 0.03em;
+  color: var(--ink-soft); background: var(--card);
+  border: 1.5px solid var(--gold-soft); border-radius: 999px;
+  padding: 0.45rem 1.15rem; cursor: pointer; line-height: 1;
+  transition: color 0.15s, background 0.15s, border-color 0.15s;
+}
+.langbar button:hover { border-color: var(--gold); color: var(--ink); }
+.langbar button[aria-pressed="true"] {
+  color: #FBF7EE; background: var(--gold); border-color: var(--gold);
+  font-weight: 600; box-shadow: 0 1px 3px rgba(0,0,0,0.14);
+}
+.langbar button[data-lang="ko"] { font-family: "Noto Serif KR", serif; }
+.langbar button[data-lang="zh"] { font-family: "Noto Serif SC", serif; }
+.langbar button[data-lang="th"] { font-family: "Noto Serif Thai", serif; }
+
+/* In dark mode the gold is light, so put dark text on the filled buttons. */
+html.dark .langbar button[aria-pressed="true"] { color: #17140F; }
+html.dark .feedback-btn { color: #17140F; }
+html.dark .feedback-btn:hover { background: var(--gold-soft); border-color: var(--gold-soft); color: #EDE6D6; }
+
+/* ---- Text-size control ----
+   Everything on the page is sized in rem, so bumping the ROOT font-size reflows
+   the text larger and the reading column stays inside the screen — unlike pinch-
+   zoom, which scales the whole layout and pushes it off the edge of a phone. */
+.langbar .sep { align-self: stretch; width: 1px; background: var(--hairline); margin: 0.1rem 0.25rem; }
+.langbar button[data-size] {
+  font-family: "Fraunces", Georgia, serif; line-height: 1;
+  padding: 0.3rem 0.7rem; color: var(--ink-soft);
+}
+.langbar button[data-size="md"] { font-size: 0.8rem; }
+.langbar button[data-size="lg"] { font-size: 1rem; }
+.langbar button[data-size="xl"] { font-size: 1.25rem; }
+/* Keep the three size buttons together on their own row so they never wrap apart. */
+.langbar .sizegroup {
+  flex-basis: 100%; display: flex; flex-wrap: nowrap;
+  align-items: center; justify-content: center; gap: 0.45rem;
+}
+
+/* Light/dark slide switch (sun ⇄ moon). */
+.langbar .theme-switch {
+  position: relative; flex: 0 0 auto; width: 3.1rem; height: 1.65rem; padding: 0;
+  background: var(--card); border: 1.5px solid var(--gold-soft); border-radius: 999px;
+  cursor: pointer; transition: background 0.15s, border-color 0.15s;
+}
+.langbar .theme-switch .knob {
+  position: absolute; top: 50%; left: 0.16rem; transform: translateY(-50%);
+  width: 1.25rem; height: 1.25rem; border-radius: 50%; background: var(--gold);
+  display: flex; align-items: center; justify-content: center;
+  transition: left 0.18s ease, background 0.18s;
+}
+.langbar .theme-switch .knob svg { width: 0.82rem; height: 0.82rem; }
+.langbar .theme-switch .ic-sun { display: block; color: var(--card); }
+.langbar .theme-switch .ic-moon { display: none; color: var(--paper); }
+.langbar .theme-switch[aria-checked="true"] .knob { left: calc(100% - 1.41rem); background: var(--ink-soft); }
+.langbar .theme-switch[aria-checked="true"] .ic-sun { display: none; }
+.langbar .theme-switch[aria-checked="true"] .ic-moon { display: block; }
+body { font-size: 1rem; }          /* inherit the (scalable) root size instead of a fixed px */
+html.text-lg { font-size: 21px; }  /* "Larger"  */
+html.text-xl { font-size: 25px; }  /* "Largest" */
+
+/* Per-language visibility: each language shows only when its checkbox is on
+   (html gets show-en / show-ko / show-zh). Any combination is allowed; Chinese
+   starts off. Classes live on <html> so they apply pre-paint (no flash). */
+html:not(.show-en) .en { display: none; }
+html:not(.show-ko) .ko { display: none; }
+html:not(.show-zh) .zh { display: none; }
+html:not(.show-th) .th { display: none; }
+html:not(.show-de) .de { display: none; }
+
+@media print { .langbar { display: none; } }
+</style>
+</head>
+<body>
+<div class="wrap">
+<header class="talk-head">
+  <h1><span class="en">Why did Jesus suffer to give us eternal life?</span><span class="ko">왜 예수님은 우리에게 영생을 주시기 위해 고통을 받으셨습니까?</span></h1>
+  <p class="byline">Sister Choi Eunyoung &nbsp;·&nbsp; 29 November 2026</p>
+  <div class="rule"></div>
+</header>
+
+<nav class="langbar" aria-label="Reading options">
+  <button type="button" data-lang="en" aria-pressed="true">English</button>
+  <button type="button" data-lang="ko" aria-pressed="true">한국어</button>
+  <button type="button" data-lang="zh" aria-pressed="false" hidden>中文</button>
+  <button type="button" data-lang="th" aria-pressed="false" hidden>ไทย</button>
+  <button type="button" data-lang="de" aria-pressed="false" hidden>Deutsch</button>
+  <span class="sep" aria-hidden="true"></span>
+  <button type="button" data-theme class="theme-switch" role="switch" aria-checked="false" aria-label="Toggle dark mode">
+    <span class="knob" aria-hidden="true">
+      <svg class="ic-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="12" cy="12" r="4.2"/><path d="M12 1.6v2.2M12 20.2v2.2M1.6 12h2.2M20.2 12h2.2M4.6 4.6l1.6 1.6M17.8 17.8l1.6 1.6M19.4 4.6l-1.6 1.6M6.2 17.8l-1.6 1.6"/></svg>
+      <svg class="ic-moon" viewBox="0 0 24 24" fill="currentColor"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg>
+    </span>
+  </button>
+  <span class="sizegroup">
+    <button type="button" data-size="md" aria-pressed="true" aria-label="Normal text size">A</button>
+    <button type="button" data-size="lg" aria-pressed="false" aria-label="Larger text size">A</button>
+    <button type="button" data-size="xl" aria-pressed="false" aria-label="Largest text size">A</button>
+  </span>
+</nav>
+
+<main>
+  <div class="pair">
+    <span class="turn">1</span>
+    <p class="src ko">제가 엄마가 되고 나서는 아이들이 다칠까봐 항상 노심초사했습니다.</p>
+    <p class="tgt en">Ever since I became a mom, I've always been afraid my children would get hurt.</p>
+  </div>
+
+  <div class="pair">
+    <span class="turn">2</span>
+    <p class="src ko">너무 걱정한 나머지 꿈에서도 아이들이 다치는 꿈을 자주 꿨었는데 요즘은 1년전부터 키운 고양이까지 다치는 꿈을 꿉니다.</p>
+    <p class="tgt en">I worried so much that I often dreamed about my children getting hurt. And a year ago we got a cat, so now I even dream about the cat getting hurt.</p>
+  </div>
+
+  <div class="pair">
+    <span class="turn">3</span>
+    <p class="src ko">저는 언제나 아이들이 위험에 처할때 제가 대신 뛰어들어야 겠다는 마음의 준비를 매 순간 하고 있었습니다.</p>
+    <p class="tgt en">Every moment of every day, I was ready. If my children were ever in danger, I would jump in and take their place.</p>
+  </div>
+
+  <div class="pair">
+    <span class="turn">4</span>
+    <p class="src ko">말씀 주제를 받았을때 저는 아이들을 사랑하는 마음덕분에 그 주제를 바로 제 온 몸으로 이해할 수 있게 되었습니다.</p>
+    <p class="tgt en">When I was given the topic for my talk, I understood it right away, with my whole body, because of my love for my children.</p>
+  </div>
+
+  <div class="pair">
+    <span class="turn">5</span>
+    <p class="src ko">주제는 “왜 예수님은 우리에게 영생을 주시기 위해 고통을 받으셨습니까?” 이었습니다.</p>
+    <p class="tgt en">The topic was, &quot;Why did Jesus suffer to give us eternal life?&quot;</p>
+  </div>
+
+  <div class="pair">
+    <span class="turn">6</span>
+    <p class="src ko">답은 너무 간단하지만 저희가 상상할 수조차 없는 이유에서입니다. 바로 사랑입니다.</p>
+    <p class="tgt en">The answer is so simple, yet it's a reason we can't even imagine. It is love.</p>
+  </div>
+
+  <div class="pair">
+    <span class="turn">7</span>
+    <p class="src ko">저는 엄마의 마음으로 예수님의 마음을 조금이라도 이해할 수 있다는 것이 감사했습니다.</p>
+    <p class="tgt en">I was grateful that with a mother's heart, I could understand Jesus' heart, even a little.</p>
+  </div>
+
+  <div class="pair">
+    <span class="turn">8</span>
+    <p class="src ko">그분은 저희를 사랑했기 때문에 고통받으셨습니다. 그보다 더한 그리고 덜한 이유는 없었습니다. 그분의 사랑을 인간의 머리로는 이해할 수 없지만 저는 신약전서의 구절구절마다 예수님의 따뜻한 사랑을 느낍니다.</p>
+    <p class="tgt en">He suffered because He loved us. That was the reason, nothing more and nothing less. The human mind cannot understand His love, but in verse after verse of the New Testament, I feel the warmth of Jesus' love.</p>
+  </div>
+
+  <div class="pair cite">
+    <span class="turn">9</span>
+    <p class="lead src ko">아무도 가까이 하고 싶지 않았던 나병환자에게 예수님은 마태복음 8장 3절,</p>
+    <blockquote class="src ko">예수께서 손을 내밀어 그에게 대시며 이르시되 내가 원하노니 깨끗함을 받으라 하시니 즉시 그의 나병이 깨끗하여진지라<cite>마태복음 8장 3절</cite></blockquote>
+    <p class="lead tgt en">There was a leper no one wanted to go near. Matthew chapter eight, verse three:</p>
+    <blockquote class="tgt en">And Jesus put forth his hand, and touched him, saying, I will; be thou clean. And immediately his leprosy was cleansed.<cite>마태복음 8장 3절</cite></blockquote>
+  </div>
+
+  <div class="pair cite">
+    <span class="turn">10</span>
+    <p class="lead src ko">예수님께서 과부를 보셨는데 그녀의 독자가 죽어서 관이 나가는 것을 보았습니다. 누가복음 7장 13절,</p>
+    <blockquote class="src ko">주께서 과부를 보시고 불쌍히 여기사 울지 말라 하시고 가까이 가서 그 관에 손을 대시니<cite>누가복음 7장 13절</cite></blockquote>
+    <p class="lead tgt en">Jesus saw a widow. Her only son had died and was being carried out. Luke chapter seven, verse thirteen:</p>
+    <blockquote class="tgt en">And when the Lord saw her, he had compassion on her, and said unto her, Weep not. And he came and touched the bier.<cite>누가복음 7장 13절</cite></blockquote>
+  </div>
+
+  <div class="pair">
+    <span class="turn">11</span>
+    <p class="src ko">죄를 지은 여인을 서기관과 바리새인들이 예수앞에 데려와 물었습니다. 모세율법에는 이런 자를 돌로 치라 하거늘 선생은 뭐라 하시겠습니까?</p>
+    <p class="tgt en">The scribes and Pharisees brought to Jesus a woman who had sinned, and they asked Him, &quot;The law of Moses says such a one should be stoned. Master, what do you say?&quot;</p>
+  </div>
+
+  <div class="pair cite">
+    <span class="turn">12</span>
+    <p class="lead src ko">예수를 시험하는 그들 앞에서 예수님은 사랑과 연민 가득히 그리고 지혜롭게 그들에게 말씀하셨습니다. 요한복음 8장 7절,</p>
+    <blockquote class="src ko">너희 중에 죄 없는 자가 먼저 돌로 치라 하고, 나는 너를 정죄하지 아니하노니 가서 다시는 죄를 범하지 말라 하시니라.<cite>요한복음 8장 7절</cite></blockquote>
+    <p class="lead tgt en">They were testing Him, but Jesus answered them with great love and compassion, and with wisdom. John chapter eight, verse seven:</p>
+    <blockquote class="tgt en">He that is without sin among you, let him first cast a stone at her. And to her: Neither do I condemn thee: go, and sin no more.<cite>요한복음 8장 7절</cite></blockquote>
+  </div>
+
+  <div class="pair cite">
+    <span class="turn">13</span>
+    <p class="lead src ko">요한복음 15장 12절,</p>
+    <blockquote class="src ko">내 계명은 곧 내가 너희를 사랑한 것같이 너희도 서로 사랑하라 하는 이것이니라. 사람이 친구를 위하여 자기 목숨을 버리면 이보다 더 큰 사랑이 없나니<cite>요한복음 15장 12절</cite></blockquote>
+    <p class="lead tgt en">John chapter fifteen, verse twelve:</p>
+    <blockquote class="tgt en">This is my commandment, That ye love one another, as I have loved you. Greater love hath no man than this, that a man lay down his life for his friends.<cite>요한복음 15장 12절</cite></blockquote>
+  </div>
+
+  <div class="pair">
+    <span class="turn">14</span>
+    <p class="src ko">예수님의 말씀대로 그분은 우리를 위해 목숨을 버리시고 가장 위대한 사랑을 보여주셨습니다.</p>
+    <p class="tgt en">Just as Jesus said, He laid down His life for us and showed us the greatest love.</p>
+  </div>
+
+  <div class="pair">
+    <span class="turn">15</span>
+    <p class="src ko">제가 선교사업때 봉사하던 와드의 감독님은 저희에게 어느 부부 회원의 이름을 주시며 이분들이 상왕십리에 살고 있는데 전화번호도 모르고 주소도 모릅니다. 그런데 너무나 도움이 필요하신 분들이십니다. 선교사님들이 찾으실수 있을까요?</p>
+    <p class="tgt en">On my mission in Seoul, the bishop of the ward where I was serving gave us the names of a member couple. He said, &quot;They live in Sangwangsimni. We don't have a phone number or an address for them. But they really need help. Sisters, do you think you could find them?&quot;</p>
+  </div>
+
+  <div class="pair">
+    <span class="turn">16</span>
+    <p class="src ko">그분들의 이름을 받아들고 저와 동반자는 한두번 본 적이 있던 분들이라 한번 찾아보자고 하고 기도를 했습니다.</p>
+    <p class="tgt en">We took their names. My companion and I had met them once or twice, so we decided to try to find them, and we prayed.</p>
+  </div>
+
+  <div class="pair">
+    <span class="turn">17</span>
+    <p class="src ko">무작정 저희는 버스 정류장에서 버스를 기다렸습니다. 그리고 맨처음 도착한 버스를 탔습니다. 아무생각 없이 상왕십리가 시작되는 곳에서 내렸습니다.</p>
+    <p class="tgt en">With no plan at all, we waited at a bus stop. Then we got on the first bus that came. Without thinking, we got off where Sangwangsimni begins.</p>
+  </div>
+
+  <div class="pair">
+    <span class="turn">18</span>
+    <p class="src ko">버스가 떠나자 건너편에 어느 아주머님이 앉아 계셨는데 길을 걸어가 안경을 쓰시고 다리를 절뚝거리시는 아저씨를 보신적 있으세요? 라고 물었습니다. 아주머님은 50미터 떨어져 있는 아파트를 가리키며 저쪽으로 가는걸 봤는데 라고 하셨습니다.</p>
+    <p class="tgt en">When the bus pulled away, there was a lady sitting across the street. We crossed over and asked her, &quot;Have you seen a man with glasses who walks with a limp?&quot; She pointed to an apartment complex fifty meters away and said, &quot;I saw him go that way…&quot;</p>
+  </div>
+
+  <div class="pair">
+    <span class="turn">19</span>
+    <p class="src ko">저희는 아파트에 도착했고 맨 첫번째 건물에 들어가서 첫번째 문의 초인종을 눌렀습니다.</p>
+    <p class="tgt en">We got to the apartment complex, went into the very first building, and rang the bell at the first door.</p>
+  </div>
+
+  <div class="pair">
+    <span class="turn">20</span>
+    <p class="src ko">몇분 기다리자 어느 젊은 청년이 나왔습니다. 저희는 인상착의를 또 설명하고 혹시 보신적이 있으세요라고 물었습니다. 청년은 첫번째 방문을 가리키며 저방에 사십니다.라고 했습니다.</p>
+    <p class="tgt en">We waited a few minutes, and a young man came out. We described the man again and asked, &quot;Have you seen him, by any chance?&quot; The young man pointed to the door of the first room and said, &quot;He lives in that room.&quot;</p>
+  </div>
+
+  <div class="pair">
+    <span class="turn">21</span>
+    <p class="src ko">한 유닛에 세가족이 사는 조촐한 아파트였습니다. 그 문을 열었을때 몸이 아프신 자매님과 몸이 불편하신 형제님이 계셨습니다. 자매님과 형제님은 너무나 힘들게 사는 자신의 처지를 하나님을 원망하며 몇시간동안 저희에게 불평했습니다.</p>
+    <p class="tgt en">It was a modest apartment that three families shared. When that door opened, we found the sister, who was sick, and the brother, who was disabled. For hours, the two of them complained to us about how hard their life was, and they blamed God.</p>
+  </div>
+
+  <div class="pair">
+    <span class="turn">22</span>
+    <p class="src ko">주소를 감독님께 드리고 7년이란 세월이 흘렀습니다. 한국교회 50주년을 기념하기 위해 전국의 회원들이 서울에 모였습니다.</p>
+    <p class="tgt en">We gave the address to the bishop, and seven years went by. To celebrate the fiftieth anniversary of the Church in Korea, members from all over the country gathered in Seoul.</p>
+  </div>
+
+  <div class="pair">
+    <span class="turn">23</span>
+    <p class="src ko">저는 건물 입구가 바라보이는 곳에 자리를 잡았는데 들어오는 사람들 중에서 이 두분을 보고 너무 놀라지 않을수 없었습니다.</p>
+    <p class="tgt en">I found a spot where I could see the entrance to the building. Among the people coming in, I saw that couple, and I was so amazed.</p>
+  </div>
+
+  <div class="pair">
+    <span class="turn">24</span>
+    <p class="src ko">그 아프셨던 몸이 불편하셨던 삶이 힘들어 하나님을 원망하시던 어두웠던 그 두 분이 입구를 통해서 들어오시는데 두분이 손을 꼭 잡으시고 너무나도 밝은 미소를 지으시고 자매님은 너무 예뻐지시고 얼굴이 환해지신 것을 보았습니다.</p>
+    <p class="tgt en">Those two, who had been sick, who had been disabled, whose life had been so hard that they blamed God, who had been in such darkness—they walked in through the entrance. They were holding hands tightly, with such bright smiles. And I saw that the sister had become so beautiful, and her face was radiant.</p>
+  </div>
+
+  <div class="pair">
+    <span class="turn">25</span>
+    <p class="src ko">저는 그 순간 예수님의 크나큰 사랑을 느꼈습니다.</p>
+    <p class="tgt en">In that moment, I felt Jesus' great love.</p>
+  </div>
+
+  <div class="pair">
+    <span class="turn">26</span>
+    <p class="src ko">세상사람들이 돌봐주지 않는 이 두분을 예수님은 돌봐주셨습니다. 그 큰 서울땅에서 주님의 인도로 그분들을 찾아내고 회원들의 사랑이 닿도록 했습니다.</p>
+    <p class="tgt en">The world didn't take care of these two, but Jesus took care of them. In that huge city of Seoul, the Lord guided us to find them, and we helped the members' love reach them.</p>
+  </div>
+
+  <div class="pair">
+    <span class="turn">27</span>
+    <p class="src ko">예수님의 사랑은 그분의 모든 업적들의 동기입니다. 그분은 우리를 사랑하셨기 때문에 희생하셨습니다.</p>
+    <p class="tgt en">Jesus' love is the motive behind everything He did. He sacrificed Himself because He loved us.</p>
+  </div>
+
+  <div class="pair">
+    <span class="turn">28</span>
+    <p class="src ko">그분의 사랑을 우리 이웃을 통해 우리에게 보여주십니다. 우리를 통해 우리 이웃에게 그분의 사랑을 전합니다. 이것은 그분이 돌아가시기 전날밤에 주신, 사랑가득 담아 저희에세 주신 그분의 계명입니다.</p>
+    <p class="tgt en">He shows us His love through our neighbors. And through us, His love is passed on to our neighbors. This is His commandment. He gave it the night before He died, and He gave it to us with so much love.</p>
+  </div>
+
+  <div class="pair">
+    <span class="turn">29</span>
+    <p class="src ko">예수그리스도 이름으로 말씀드립니다. 아멘</p>
+    <p class="tgt en">I say these things in the name of Jesus Christ, amen.</p>
+  </div>
+</main>
+
+
+
+<footer class="colophon">
+  <a class="feedback-btn" href="https://forms.gle/i8CmV68v1TwqLGNd6" target="_blank" rel="noopener">Feedback · 의견 보내기</a>
+  <p style="margin:0;"><span class="en">Translated by AI. Use the feedback button to recommend corrections.</span><span class="ko">AI 번역입니다. 수정 사항은 의견 버튼으로 알려 주세요.</span></p>
+</footer>
+</div>
+<script>
+// Language view toggle. Adds a class to <body>; never alters saved content.
+// Preference is remembered in localStorage (per-browser), not written to the file.
+(function () {
+  var bar = document.querySelector(".langbar");
+  if (!bar) return;
+  var btns = bar.querySelectorAll("button[data-lang]");
+  var docEl = document.documentElement;
+  // Feedback link label follows the checked languages.
+  var FB = { en: "Feedback", ko: "의견 보내기", zh: "意见反馈", th: "แสดงความคิดเห็น", de: "Rückmeldung" };
+  var fbBtn = document.querySelector(".feedback-btn");
+  // Reveal an extra-language checkbox only when this talk carries that content.
+  var hasZh = !!document.querySelector("main .zh");
+  var zhBtn = bar.querySelector('button[data-lang="zh"]');
+  if (zhBtn && hasZh) zhBtn.hidden = false;
+  var hasTh = !!document.querySelector("main .th");
+  var thBtn = bar.querySelector('button[data-lang="th"]');
+  if (thBtn && hasTh) thBtn.hidden = false;
+  var hasDe = !!document.querySelector("main .de");
+  var deBtn = bar.querySelector('button[data-lang="de"]');
+  if (deBtn && hasDe) deBtn.hidden = false;
+
+  // Each language is an independent checkbox; any combination may show. At least one
+  // stays on. Native labels (English / 한국어 / 中文 / ไทย) so no one needs language codes.
+  var LANGS = ["en", "ko", "zh", "th", "de"];
+  function apply(active) {
+    LANGS.forEach(function (l) {
+      var on = active.indexOf(l) !== -1;
+      docEl.classList.toggle("show-" + l, on);
+      var b = bar.querySelector('button[data-lang="' + l + '"]');
+      if (b) b.setAttribute("aria-pressed", on ? "true" : "false");
+    });
+    if (fbBtn) {
+      fbBtn.textContent = LANGS
+        .filter(function (l) { return active.indexOf(l) !== -1; })
+        .map(function (l) { return FB[l]; })
+        .join(" · ");
+    }
+    try { localStorage.setItem("talkLangs", JSON.stringify(active)); } catch (e) {}
+  }
+  var active;
+  try { active = JSON.parse(localStorage.getItem("talkLangs")); } catch (e) {}
+  if (!Array.isArray(active) || !active.length) active = ["en", "ko"];
+  active = active.filter(function (l) {
+    return LANGS.indexOf(l) !== -1 && (l !== "zh" || hasZh) && (l !== "th" || hasTh) && (l !== "de" || hasDe);
+  });
+  if (!active.length) active = ["en", "ko"];
+  apply(active);
+  btns.forEach(function (b) {
+    b.addEventListener("click", function () {
+      var l = b.dataset.lang, i = active.indexOf(l);
+      if (i === -1) active.push(l);
+      else if (active.length > 1) active.splice(i, 1); // never turn the last one off
+      apply(active);
+    });
+  });
+
+  // Text-size toggle. Scales the root font-size; everything else is in rem.
+  var sizeBtns = bar.querySelectorAll("button[data-size]");
+  function applySize(size) {
+    document.documentElement.classList.remove("text-lg", "text-xl");
+    if (size === "lg") document.documentElement.classList.add("text-lg");
+    else if (size === "xl") document.documentElement.classList.add("text-xl");
+    sizeBtns.forEach(function (b) {
+      b.setAttribute("aria-pressed", b.dataset.size === size ? "true" : "false");
+    });
+    try { localStorage.setItem("talkSize", size); } catch (e) {}
+  }
+  sizeBtns.forEach(function (b) {
+    b.addEventListener("click", function () { applySize(b.dataset.size); });
+  });
+  var savedSize = "md";
+  try { savedSize = localStorage.getItem("talkSize") || "md"; } catch (e) {}
+  applySize(savedSize);
+
+  // Light/dark toggle. The <head> script already set the class pre-paint; here we
+  // sync the button label and let the reader flip it. Choice is remembered per browser.
+  var themeBtn = bar.querySelector("[data-theme]");
+  function applyTheme(mode) {
+    var dark = mode === "dark";
+    document.documentElement.classList.toggle("dark", dark);
+    if (themeBtn) themeBtn.setAttribute("aria-checked", dark ? "true" : "false");
+    try { localStorage.setItem("talkTheme", mode); } catch (e) {}
+  }
+  if (themeBtn) {
+    themeBtn.addEventListener("click", function () {
+      applyTheme(document.documentElement.classList.contains("dark") ? "light" : "dark");
+    });
+  }
+  applyTheme(document.documentElement.classList.contains("dark") ? "dark" : "light");
+})();
+
+// Tap a paragraph to highlight where you are. One at a time; tap it again to clear.
+// Helps everyone keep their place — congregation following along and the pulpit readers.
+(function () {
+  var main = document.querySelector("main");
+  if (!main) return;
+  main.addEventListener("click", function (e) {
+    if (e.target.closest("a")) return; // let links (flag refs) work normally
+    var pair = e.target.closest(".pair");
+    if (!pair || !main.contains(pair)) return;
+    var wasCurrent = pair.classList.contains("current");
+    main.querySelectorAll(".pair.current").forEach(function (p) { p.classList.remove("current"); });
+    if (!wasCurrent) pair.classList.add("current");
+  });
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,657 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lift up your head and be of good cheer · 네 머리를 들고 기뻐하라</title>
+<script>
+/* Set theme + font choices before first paint (no flash). Saved choice wins; theme else follows device. */
+(function () {
+  var d = document.documentElement;
+  try {
+    var t = localStorage.getItem("talkTheme");
+    if (!t) t = (window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches) ? "dark" : "light";
+    if (t === "dark") d.classList.add("dark");
+  } catch (e) {}
+  // Which languages are checked. Pre-paint so there's no flash of hidden text.
+  try {
+    var a = JSON.parse(localStorage.getItem("talkLangs"));
+    if (!Array.isArray(a) || !a.length) a = ["en", "ko"];
+    ["en", "ko", "zh", "th", "de"].forEach(function (l) { if (a.indexOf(l) !== -1) d.classList.add("show-" + l); });
+  } catch (e) { d.classList.add("show-en"); d.classList.add("show-ko"); }
+})();
+</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,300..700&family=Source+Serif+4:ital,opsz,wght@0,8..60,400..600;1,8..60,400..600&family=Gowun+Batang:wght@400;700&family=Noto+Serif+SC:wght@400;600&family=Noto+Serif+Thai:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root {
+  --paper: #F5EFE3;
+  --paper-edge: #ECE4D2;
+  --card: #FBF7EE;
+  --ink: #1B1915;
+  --ink-soft: #3D362D;
+  --gold: #9B7230;
+  --gold-soft: #C9A969;
+  --crimson: #8A2E2E;
+  --muted: #6E5F4E;
+  --hairline: #D9CFB9;
+}
+/* Warm dark theme — overrides the same variables so everything below adapts. */
+html.dark {
+  --paper: #17140F;
+  --paper-edge: #201C16;
+  --card: #221E17;
+  --ink: #EDE6D6;
+  --ink-soft: #C7BBA4;
+  --gold: #D2B173;
+  --gold-soft: #8A6A33;
+  --crimson: #D98A7B;
+  --muted: #9B8C77;
+  --hairline: #38312A;
+}
+* { box-sizing: border-box; }
+html, body {
+  margin: 0; padding: 0;
+  background: var(--paper);
+  color: var(--ink);
+  font-family: "Source Serif 4", Georgia, serif;
+  font-size: 18px; line-height: 1.62;
+  font-feature-settings: "liga", "kern";
+  /* defensive: never let a long token force sideways scroll */
+  overflow-wrap: break-word; word-wrap: break-word;
+}
+body {
+  background:
+    radial-gradient(circle at 15% 6%, var(--paper-edge) 0%, transparent 42%),
+    radial-gradient(circle at 85% 94%, var(--paper-edge) 0%, transparent 48%),
+    var(--paper);
+  min-height: 100vh;
+}
+.ko { font-family: "Gowun Batang", "Source Serif 4", serif; }
+/* Korean breaks between words, never inside one. Without this the browser is free to break
+   between any two syllable blocks, and a page read on 2026-09-18 found 은혜 split across two
+   lines in a title and 집중했더라면 split in the body. Thai has no spaces between words at all,
+   so it keeps the browser's own rule. Chinese had the same rule until a page read on 2026-09-19
+   found what it does there: a Chinese clause has no spaces, so keep-all makes the whole clause
+   one word, the emergency break then lands anywhere, and a phone-width page showed a comma alone
+   on a line and "RMN" cut in half. Chinese breaks between characters and keeps its punctuation
+   off the start of a line, which is what strict line-breaking asks for. */
+.ko { word-break: keep-all; }
+.zh { word-break: normal; line-break: strict; }
+
+/* Extra reading-aid language layers (Simplified Chinese, Thai). Opt-in (their
+   checkboxes start off), so the pulpit KO/EN experience is unchanged. Present only
+   on talks that carry a `zh` / `th` field. */
+.zh { font-family: "Noto Serif SC", "Source Serif 4", serif; }
+.th { font-family: "Noto Serif Thai", "Source Serif 4", serif; line-height: 1.9; }
+.de { font-family: "Source Serif 4", serif; }
+.pair .zh, .pair .th, .pair .de { margin: 0.5rem 0 0; color: var(--ink); }
+.talk-h .zh {
+  font-family: "Noto Serif SC", "Fraunces", Georgia, serif; font-weight: 600;
+  font-size: 1.3rem; margin: 0.25rem 0 0; color: var(--ink);
+}
+.talk-h .th {
+  font-family: "Noto Serif Thai", "Fraunces", Georgia, serif; font-weight: 600;
+  font-size: 1.2rem; margin: 0.25rem 0 0; color: var(--ink);
+}
+.talk-h .de {
+  font-family: "Source Serif 4", "Fraunces", Georgia, serif; font-weight: 600;
+  font-size: 1.2rem; margin: 0.25rem 0 0; color: var(--ink);
+}
+.pair.cite .zh, .pair.cite .th, .pair.cite .de {
+  border-left: 2px solid var(--gold); padding: 0.1rem 0 0.1rem 1.1rem;
+  color: var(--ink-soft); font-style: normal;
+}
+
+/* Reading column: a max-width that simply shrinks to fit a phone. */
+.wrap { max-width: 40rem; margin: 0 auto; padding: 0 1.4rem 5rem; }
+
+header.talk-head { padding: 4rem 0 2rem; border-bottom: 1px solid var(--hairline); margin-bottom: 2.5rem; text-align: center; }
+.talk-head h1 {
+  font-family: "Fraunces", Georgia, serif;
+  font-variation-settings: "opsz" 144, "wght" 450;
+  font-size: clamp(1.9rem, 6vw, 2.9rem);
+  line-height: 1.08; letter-spacing: -0.012em;
+  margin: 0 0 1rem; color: var(--ink);
+  /* A title is short enough for the browser to weigh the whole thing, so let it. Without this the
+     Korean title of Brother Grant's talk wrapped to three lines on a phone and left its last word
+     alone on the third, which is the first thing a phone reader sees. Browsers that do not know
+     the property wrap as they did before. 2026-09-19, the proofreader's page read. */
+  text-wrap: balance;
+}
+.talk-head h1 .ko { font-weight: 500; }
+/* Title languages stack as blocks so any checkbox combination reads cleanly (no separators). */
+.talk-head h1 .en, .talk-head h1 .ko, .talk-head h1 .zh, .talk-head h1 .th, .talk-head h1 .de { display: block; }
+.talk-head .byline {
+  font-family: "Fraunces", Georgia, serif;
+  font-size: 0.82rem; letter-spacing: 0.1em; text-transform: uppercase;
+  color: var(--muted); margin: 0;
+}
+.talk-head .rule { width: 2.5rem; height: 1px; background: var(--gold-soft); margin: 1.1rem auto 0; }
+
+/* Interleaved pair: source block, then translation block. Scripts self-distinguish.
+   Each pair is tappable — tap to highlight where you are (see script at the bottom). */
+.pair {
+  margin: 0 0 1.75rem; cursor: pointer; border-radius: 6px;
+  transition: background 0.15s;
+}
+.pair:not(.cite) { padding: 0.45rem 0 0.45rem 0.9rem; border-left: 1.5px solid transparent; }
+/* A single word alone on the last line reads as a mistake, and a list the speaker set out line by
+   line makes one every time a line is a few characters too long: at phone width three of five
+   languages left one word stranded under it. This asks the browser to avoid that where it can, and
+   changes nothing for a browser that does not know it. 2026-09-19, the proofreader's page read. */
+.pair p, blockquote p, blockquote { text-wrap: pretty; }
+.pair .src { margin: 0; color: var(--ink); }
+.pair .tgt { margin: 0.5rem 0 0; color: var(--ink); }
+
+/* Tap-to-highlight: one pair at a time gets a rosy-clay wash (no bar — the
+   quotation bars own that gesture) so you can keep your place at a glance. */
+.pair.current { background: color-mix(in srgb, var(--crimson) 13%, var(--paper)); }
+
+/* Turn marker — each packet is one spoken turn in the live alternating reading.
+   The number is what the readers call out to stay synced. */
+.turn {
+  display: block; font-family: "Fraunces", Georgia, serif; font-weight: 500;
+  font-size: 0.64rem; letter-spacing: 0.05em; color: var(--muted); opacity: 0.7;
+  margin: 0 0 0.3rem;
+}
+
+/* Subtle pair grouping: when both EN and KO are showing, a faint spine ties each
+   pair into one unit so a reader following along never loses which line matches which. */
+html.show-en.show-ko .pair:not(.cite) {
+  border-left-color: color-mix(in srgb, var(--hairline) 55%, var(--paper));
+  margin-bottom: 2rem;
+}
+
+/* Headings inside the talk */
+.talk-h { margin: 2.75rem 0 1.25rem; }
+.talk-h .src {
+  font-family: "Fraunces", Georgia, serif; font-variation-settings: "opsz" 40, "wght" 550;
+  font-size: 1.3rem; margin: 0; color: var(--ink);
+}
+.talk-h .tgt {
+  font-family: "Fraunces", Georgia, serif; font-variation-settings: "opsz" 40, "wght" 550;
+  font-size: 1.3rem; margin: 0.25rem 0 0; color: var(--ink);
+}
+
+/* Citations (scripture / prophet / hymn) — set apart, official text */
+.pair.cite { margin: 1.75rem 0; }
+.pair.cite blockquote {
+  border-left: 2px solid var(--gold); padding: 0.1rem 0 0.1rem 1.1rem;
+  color: var(--ink-soft); font-style: italic;
+}
+/* The lead-in is the SPEAKER's own sentence, not part of the quotation, so it is set
+   like the rest of his prose. It used to inherit the citation italic because it carries
+   the same .src/.tgt language classes as the block beside it (Matt, 2026-08-16). */
+.pair.cite .lead {
+  font-style: normal; color: var(--ink);
+  border-left: none; padding: 0; margin: 0 0 0.35rem;
+}
+.pair.cite cite {
+  display: block; margin-top: 0.35rem; font-style: normal;
+  font-family: "Fraunces", Georgia, serif; font-size: 0.72rem;
+  letter-spacing: 0.1em; text-transform: uppercase; color: var(--muted);
+}
+
+/* Flagged passage — surfaced, never hidden */
+.flag {
+  display: inline-block; vertical-align: super; font-size: 0.62em;
+  color: var(--crimson); text-decoration: none; margin-left: 0.15em; font-weight: 600;
+}
+.notes {
+  margin-top: 3.5rem; padding-top: 1.4rem; border-top: 1px solid var(--hairline);
+  font-size: 0.86rem; color: var(--muted);
+}
+.notes h2 {
+  font-family: "Fraunces", Georgia, serif; font-size: 0.7rem; letter-spacing: 0.16em;
+  text-transform: uppercase; color: var(--gold); margin: 0 0 0.8rem;
+}
+.notes li { margin: 0.4rem 0; }
+.notes .ref { color: var(--crimson); font-weight: 600; }
+
+footer.colophon {
+  margin-top: 3rem; font-size: 0.74rem; color: var(--muted); text-align: center;
+}
+.colophon .en, .colophon .ko, .colophon .zh, .colophon .th, .colophon .de { display: block; }
+.colophon .ko, .colophon .zh, .colophon .th, .colophon .de { margin-top: 0.15rem; }
+.feedback-btn {
+  display: inline-block; margin-bottom: 1rem; text-decoration: none;
+  font-family: "Fraunces", Georgia, serif; font-size: 0.92rem; letter-spacing: 0.02em;
+  color: #FBF7EE; background: var(--gold); border: 1.5px solid var(--gold);
+  border-radius: 999px; padding: 0.5rem 1.3rem; line-height: 1;
+  box-shadow: 0 1px 3px rgba(0,0,0,0.14);
+  transition: background 0.15s, border-color 0.15s;
+}
+.feedback-btn:hover { background: #876328; border-color: #876328; }
+@media print { .feedback-btn { display: none; } }
+
+/* ---- In-browser language toggle (view-only; the saved file is always bilingual) ---- */
+/* Sits directly under the title so a reader can't miss it; sticks to top on scroll. */
+.langbar {
+  display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 0.45rem;
+  padding: 0.75rem 0.6rem; margin: 0 -1.4rem 2.4rem;
+  background: color-mix(in srgb, var(--paper) 93%, transparent);
+  -webkit-backdrop-filter: blur(6px); backdrop-filter: blur(6px);
+  border-bottom: 1px solid var(--hairline);
+}
+.langbar button {
+  font-family: "Fraunces", Georgia, serif;
+  font-size: 0.84rem; letter-spacing: 0.03em;
+  color: var(--ink-soft); background: var(--card);
+  border: 1.5px solid var(--gold-soft); border-radius: 999px;
+  padding: 0.45rem 1.15rem; cursor: pointer; line-height: 1;
+  transition: color 0.15s, background 0.15s, border-color 0.15s;
+}
+.langbar button:hover { border-color: var(--gold); color: var(--ink); }
+.langbar button[aria-pressed="true"] {
+  color: #FBF7EE; background: var(--gold); border-color: var(--gold);
+  font-weight: 600; box-shadow: 0 1px 3px rgba(0,0,0,0.14);
+}
+.langbar button[data-lang="ko"] { font-family: "Noto Serif KR", serif; }
+.langbar button[data-lang="zh"] { font-family: "Noto Serif SC", serif; }
+.langbar button[data-lang="th"] { font-family: "Noto Serif Thai", serif; }
+
+/* In dark mode the gold is light, so put dark text on the filled buttons. */
+html.dark .langbar button[aria-pressed="true"] { color: #17140F; }
+html.dark .feedback-btn { color: #17140F; }
+html.dark .feedback-btn:hover { background: var(--gold-soft); border-color: var(--gold-soft); color: #EDE6D6; }
+
+/* ---- Text-size control ----
+   Everything on the page is sized in rem, so bumping the ROOT font-size reflows
+   the text larger and the reading column stays inside the screen — unlike pinch-
+   zoom, which scales the whole layout and pushes it off the edge of a phone. */
+.langbar .sep { align-self: stretch; width: 1px; background: var(--hairline); margin: 0.1rem 0.25rem; }
+.langbar button[data-size] {
+  font-family: "Fraunces", Georgia, serif; line-height: 1;
+  padding: 0.3rem 0.7rem; color: var(--ink-soft);
+}
+.langbar button[data-size="md"] { font-size: 0.8rem; }
+.langbar button[data-size="lg"] { font-size: 1rem; }
+.langbar button[data-size="xl"] { font-size: 1.25rem; }
+/* Keep the three size buttons together on their own row so they never wrap apart. */
+.langbar .sizegroup {
+  flex-basis: 100%; display: flex; flex-wrap: nowrap;
+  align-items: center; justify-content: center; gap: 0.45rem;
+}
+
+/* Light/dark slide switch (sun ⇄ moon). */
+.langbar .theme-switch {
+  position: relative; flex: 0 0 auto; width: 3.1rem; height: 1.65rem; padding: 0;
+  background: var(--card); border: 1.5px solid var(--gold-soft); border-radius: 999px;
+  cursor: pointer; transition: background 0.15s, border-color 0.15s;
+}
+.langbar .theme-switch .knob {
+  position: absolute; top: 50%; left: 0.16rem; transform: translateY(-50%);
+  width: 1.25rem; height: 1.25rem; border-radius: 50%; background: var(--gold);
+  display: flex; align-items: center; justify-content: center;
+  transition: left 0.18s ease, background 0.18s;
+}
+.langbar .theme-switch .knob svg { width: 0.82rem; height: 0.82rem; }
+.langbar .theme-switch .ic-sun { display: block; color: var(--card); }
+.langbar .theme-switch .ic-moon { display: none; color: var(--paper); }
+.langbar .theme-switch[aria-checked="true"] .knob { left: calc(100% - 1.41rem); background: var(--ink-soft); }
+.langbar .theme-switch[aria-checked="true"] .ic-sun { display: none; }
+.langbar .theme-switch[aria-checked="true"] .ic-moon { display: block; }
+body { font-size: 1rem; }          /* inherit the (scalable) root size instead of a fixed px */
+html.text-lg { font-size: 21px; }  /* "Larger"  */
+html.text-xl { font-size: 25px; }  /* "Largest" */
+
+/* Per-language visibility: each language shows only when its checkbox is on
+   (html gets show-en / show-ko / show-zh). Any combination is allowed; Chinese
+   starts off. Classes live on <html> so they apply pre-paint (no flash). */
+html:not(.show-en) .en { display: none; }
+html:not(.show-ko) .ko { display: none; }
+html:not(.show-zh) .zh { display: none; }
+html:not(.show-th) .th { display: none; }
+html:not(.show-de) .de { display: none; }
+
+@media print { .langbar { display: none; } }
+</style>
+</head>
+<body>
+<div class="wrap">
+<header class="talk-head">
+  <h1><span class="en">Lift up your head and be of good cheer</span><span class="ko">네 머리를 들고 기뻐하라</span></h1>
+  <p class="byline">Bishop Han Wonhee &nbsp;·&nbsp; 20 December 2026</p>
+  <div class="rule"></div>
+</header>
+
+<nav class="langbar" aria-label="Reading options">
+  <button type="button" data-lang="en" aria-pressed="true">English</button>
+  <button type="button" data-lang="ko" aria-pressed="true">한국어</button>
+  <button type="button" data-lang="zh" aria-pressed="false" hidden>中文</button>
+  <button type="button" data-lang="th" aria-pressed="false" hidden>ไทย</button>
+  <button type="button" data-lang="de" aria-pressed="false" hidden>Deutsch</button>
+  <span class="sep" aria-hidden="true"></span>
+  <button type="button" data-theme class="theme-switch" role="switch" aria-checked="false" aria-label="Toggle dark mode">
+    <span class="knob" aria-hidden="true">
+      <svg class="ic-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="12" cy="12" r="4.2"/><path d="M12 1.6v2.2M12 20.2v2.2M1.6 12h2.2M20.2 12h2.2M4.6 4.6l1.6 1.6M17.8 17.8l1.6 1.6M19.4 4.6l-1.6 1.6M6.2 17.8l-1.6 1.6"/></svg>
+      <svg class="ic-moon" viewBox="0 0 24 24" fill="currentColor"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg>
+    </span>
+  </button>
+  <span class="sizegroup">
+    <button type="button" data-size="md" aria-pressed="true" aria-label="Normal text size">A</button>
+    <button type="button" data-size="lg" aria-pressed="false" aria-label="Larger text size">A</button>
+    <button type="button" data-size="xl" aria-pressed="false" aria-label="Largest text size">A</button>
+  </span>
+</nav>
+
+<main>
+  <div class="pair">
+    <span class="turn">1</span>
+    <p class="src ko">형제 자매 여러분, 오늘 이렇게 여러분께 말씀드릴 수 있는 기회에 감사드립니다.</p>
+    <p class="tgt en">Brothers and sisters, I'm grateful for the opportunity to speak to you today.</p>
+  </div>
+
+  <div class="pair">
+    <span class="turn">2</span>
+    <p class="src ko">2천여 년 전, 베들레헴이라는 작은 마을에서 인류 역사상 가장 위대한 기적이 일어났습니다. 하나님의 아들이시며, 하늘과 땅의 창조주이시고, 온 인류의 구주이신 예수 그리스도께서 작은 아기의 모습으로 이 세상에 오셨습니다.</p>
+    <p class="tgt en">More than two thousand years ago, in the little town of Bethlehem, the greatest miracle in human history took place. Jesus Christ—the Son of God, the Creator of heaven and earth, and the Savior of all mankind—came into the world as a little baby.</p>
+  </div>
+
+  <div class="pair">
+    <span class="turn">3</span>
+    <p class="src ko">하늘은 기뻐하고 있었고, 예언대로 하늘에 새로운 별이 나타났으며, 오랜 세월 동안 전해져 온 예언들이 성취되고 있었습니다. 구주의 오심을 기다리고 그 표적을 발견한 사람들에게는 평생 잊지 못할 기적과 기쁨의 순간이었을 것입니다.</p>
+    <p class="tgt en">Heaven rejoiced, a new star appeared in the sky as prophesied, and prophecies handed down for centuries were being fulfilled. For those who had waited for the Savior's coming and noticed the sign, it must have been a moment of miracle and joy they would never forget.</p>
+  </div>
+
+  <div class="pair cite">
+    <span class="turn">4</span>
+    <p class="lead src ko">마태복음 2장 10절에서는 동방 박사들의 경험을 이렇게 기록하고 있습니다.</p>
+    <blockquote class="src ko">“그들이 별을 보고 매우 크게 기뻐하고 기뻐하더라.”<cite>마태복음 2장 10절</cite></blockquote>
+    <p class="lead tgt en">Matthew 2:10 records what the wise men experienced:</p>
+    <blockquote class="tgt en">“When they saw the star, they rejoiced with exceeding great joy.”<cite>마태복음 2장 10절</cite></blockquote>
+  </div>
+
+  <div class="pair">
+    <span class="turn">5</span>
+    <p class="src ko">그런데 과연 그 시대를 살았던 사람들 중 얼마나 많은 사람들이 그 위대한 기적이 일어나고 있다는 사실을 알고 있었을까요? 하늘에 새로운 별이 나타났을 때 얼마나 많은 사람들이 그 별을 발견했을까요?</p>
+    <p class="tgt en">But how many of the people living at that time actually knew that this great miracle was taking place? When a new star appeared in the sky, how many people noticed it?</p>
+  </div>
+
+  <div class="pair">
+    <span class="turn">6</span>
+    <p class="src ko">어쩌면 많은 사람들에게 그날은 가족을 부양하기 위해 열심히 일하고, 일상의 문제들을 해결하며, 내일을 걱정하는 여느 때와 다름없는 평범한 하루였을지도 모릅니다. 사람들이 그 기적을 알아보았든 그렇지 못했든, 우리 모두를 구원하실 구주께서는 그 밤에 오셨습니다.</p>
+    <p class="tgt en">For many, it may have been just an ordinary day like any other—a day of working hard to provide for their families, dealing with everyday problems, and worrying about tomorrow. Whether people recognized the miracle or not, the Savior came that night to save us all.</p>
+  </div>
+
+  <div class="pair">
+    <span class="turn">7</span>
+    <p class="src ko">그리고 그 기적을 알아본 사람들은 그로 인한 큰 기쁨을 누릴 수 있었습니다.</p>
+    <p class="tgt en">And those who did recognize it were able to feel the great joy it brought.</p>
+  </div>
+
+  <div class="pair">
+    <span class="turn">8</span>
+    <p class="src ko">저는 우리의 삶에서도 이와 같은 일이 일어나고 있지는 않은지 생각해 보고 싶습니다. 우리의 삶 속에서도 크고 작은 기적들이 일어나고 있지만, 우리가 너무 바쁜 나머지 하늘을 바라보지 못하고 그 기적들을 지나치고 있는 것은 아닐까요?</p>
+    <p class="tgt en">I'd like to consider whether the same thing might be happening in our own lives. Miracles great and small are happening in our lives too. But could it be that we're too busy to look up to the heavens, and so we pass those miracles by?</p>
+  </div>
+
+  <div class="pair">
+    <span class="turn">9</span>
+    <p class="src ko">우리는 때로 아직 받지 못한 축복을 간구하면서 이미 받은 축복에 대해 감사하는 것을 잊곤 합니다. 앞으로 마주할 어려움을 걱정하면서 하나님께서 지금까지 얼마나 많은 어려움을 극복하도록 도와주셨는지를 잊곤 합니다.</p>
+    <p class="tgt en">Sometimes, while we pray for blessings we haven't received yet, we forget to give thanks for the blessings we've already received. While we worry about the trials ahead of us, we forget how many trials God has already helped us through.</p>
+  </div>
+
+  <div class="pair">
+    <span class="turn">10</span>
+    <p class="src ko">앞으로 일어나기를 바라는 기적을 기다리면서 지금 우리의 삶 속에서 일어나고 있는 기적들을 놓치기가 너무나 쉽습니다.</p>
+    <p class="tgt en">While we wait for the miracles we hope will come, it's all too easy to miss the miracles that are happening in our lives right now.</p>
+  </div>
+
+  <div class="pair">
+    <span class="turn">11</span>
+    <p class="src ko">하지만 우리 삶의 중심에 예수 그리스도를 둘 때, 우리는 이전에는 미처 알아보지 못했던 그분의 손길과 복음이 주는 참된 기쁨을 발견하게 될 것입니다.</p>
+    <p class="tgt en">But when we put Jesus Christ at the center of our lives, we will notice His hand, which we didn't recognize before, and the true joy the gospel brings.</p>
+  </div>
+
+  <div class="pair">
+    <span class="turn">12</span>
+    <p class="src ko">러셀 엠 넬슨 회장님께서는 우리가 느끼는 기쁨은 우리 삶의 상황과는 거의 관계가 없으며, 우리 삶에서 무엇에 초점을 맞추느냐에 달려 있다고 가르치셨습니다.</p>
+    <p class="tgt en">President Russell M. Nelson taught that the joy we feel has little to do with the circumstances of our lives and everything to do with the focus of our lives.</p>
+  </div>
+
+  <div class="pair cite">
+    <span class="turn">13</span>
+    <p class="lead src ko">구주의 탄생을 알리며 천사가 목자들에게 이렇게 말했습니다.</p>
+    <blockquote class="src ko">“무서워하지 말라 보라 내가 온 백성에게 미칠 큰 기쁨의 좋은 소식을 너희에게 전하노라.” (누가복음 2:10)<cite>누가복음 2:10</cite></blockquote>
+    <p class="lead tgt en">When the angel announced the Savior's birth to the shepherds, he said:</p>
+    <blockquote class="tgt en">“Fear not: for, behold, I bring you good tidings of great joy, which shall be to all people.” (Luke 2:10)<cite>누가복음 2:10</cite></blockquote>
+  </div>
+
+  <div class="pair">
+    <span class="turn">14</span>
+    <p class="src ko">성탄절의 기쁜 소식은 모든 것이 순조롭게 풀리고 있는 사람들만을 위한 소식이 아닙니다.</p>
+    <p class="tgt en">The glad tidings of Christmas aren't just for people whose lives are going smoothly.</p>
+  </div>
+
+  <div class="pair">
+    <span class="turn">15</span>
+    <p class="src ko">우리 중에는 오랫동안 간절히 기도했지만 아직 바라던 축복을 받지 못하신 분들도 계실 것입니다. 감당하기 힘든 어려움을 겪고 계신 분들, 하나님께서 나를 잊으신 것은 아닌지 생각하시는 분들, 그리고 신앙이 조금씩 흔들리고 있음을 느끼시는 분들도 계실 것입니다.</p>
+    <p class="tgt en">Some of us have prayed earnestly for a long time and still haven't received the blessing we've been hoping for. Some are going through trials that feel too hard to bear. Some are wondering, “Has God forgotten me?” And some can feel their faith beginning to waver, little by little.</p>
+  </div>
+
+  <div class="pair cite">
+    <span class="turn">16</span>
+    <p class="lead src ko">몰몬경에서 구주의 탄생을 알리는 표적을 기다리며 간절히 기도하던 니파이에게 주님께서는 이렇게 말씀하셨습니다.</p>
+    <blockquote class="src ko">“네 머리를 들고 기뻐하라.” (제3니파이 1:13)<cite>제3니파이 1:13</cite></blockquote>
+    <p class="lead tgt en">In the Book of Mormon, as Nephi prayed earnestly, waiting for the sign of the Savior's birth, the Lord said to him:</p>
+    <blockquote class="tgt en">“Lift up your head and be of good cheer.” (3 Nephi 1:13)<cite>제3니파이 1:13</cite></blockquote>
+  </div>
+
+  <div class="pair">
+    <span class="turn">17</span>
+    <p class="src ko">아직 그의 어려움이 해결되지 않았음에도 주님께서는 그에게 기뻐하라고 말씀하셨습니다. 구주께서 이 세상에 오실 것이기 때문이었습니다.</p>
+    <p class="tgt en">Even though his trials weren't over yet, the Lord told him to be of good cheer—because the Savior was about to come into the world.</p>
+  </div>
+
+  <div class="pair">
+    <span class="turn">18</span>
+    <p class="src ko">우리 역시 삶이 기대했던 대로 흘러가지 않더라도, 구주께서 우리를 위해 이미 행하신 일들과 지금도 행하고 계시는 일들로 인해 머리를 들고 기뻐할 수 있습니다.</p>
+    <p class="tgt en">Even when life doesn't go the way we expected, we too can lift up our heads and be of good cheer because of what the Savior has already done for us and is still doing.</p>
+  </div>
+
+  <div class="pair">
+    <span class="turn">19</span>
+    <p class="src ko">어쩌면 올 한 해 우리에게 일어난 가장 큰 기적은 우리의 상황이 바뀐 것이 아니라 예수 그리스도를 통해 우리의 마음이 변화된 것일지도 모릅니다. 우리의 짐이 사라진 것이 아니라 그 짐을 감당할 힘을 얻은 것일지도 모릅니다.</p>
+    <p class="tgt en">Perhaps the greatest miracle that happened to us this year wasn't that our circumstances changed, but that our hearts were changed through Jesus Christ. Perhaps it wasn't that our burdens went away, but that we received the strength to bear them.</p>
+  </div>
+
+  <div class="pair">
+    <span class="turn">20</span>
+    <p class="src ko">도저히 평안을 찾을 수 없을 것 같았던 상황 속에서 친구의 따뜻한 말 한마디를 통해 하나님의 사랑을 느끼고 마음의 평안을 찾게 된 것일지도 모릅니다.</p>
+    <p class="tgt en">Perhaps, when peace seemed impossible to find, just one kind word from a friend helped us feel God's love and find peace in our hearts.</p>
+  </div>
+
+  <div class="pair">
+    <span class="turn">21</span>
+    <p class="src ko">이 모든 것이 우리가 발견하고 기억하며 감사해야 할 구주의 은혜입니다.</p>
+    <p class="tgt en">All of this is the Savior's grace, and we should notice it, remember it, and give thanks for it.</p>
+  </div>
+
+  <div class="pair cite">
+    <span class="turn">22</span>
+    <p class="lead src ko">올해 우리 와드는 요한복음 17장 3절에 나오는</p>
+    <blockquote class="src ko">“영생은 곧 유일하신 참 하나님과 그가 보내신 자 예수 그리스도를 아는 것이니이다.”라는 말씀을 주제로 삼아 생활해 왔습니다.<cite>요한복음 17장 3절</cite></blockquote>
+    <p class="lead tgt en">This year our ward has been living by our theme from John 17:3: “And</p>
+    <blockquote class="tgt en">this is life eternal, that they might know thee the only true God, and Jesus Christ, whom thou hast sent.”<cite>요한복음 17장 3절</cite></blockquote>
+  </div>
+
+  <div class="pair">
+    <span class="turn">23</span>
+    <p class="src ko">우리의 삶 속에서 하나님의 손길을 발견하고, 구주의 사랑을 경험하며, 그분의 은혜가 우리를 어떻게 변화시키고 있는지를 깨닫는 것이야말로 하나님 아버지와 예수 그리스도를 알아 가는 소중한 과정이라고 생각합니다.</p>
+    <p class="tgt en">I believe a truly precious way to come to know Heavenly Father and Jesus Christ is by noticing God's hand in our lives, feeling the Savior's love, and understanding how His grace is changing us.</p>
+  </div>
+
+  <div class="pair">
+    <span class="turn">24</span>
+    <p class="src ko">이번 성탄절에 저는 우리 모두가 우리 삶 속에 함께하시는 하나님의 손길을 알아볼 수 있는 신앙의 눈을 갖기를 바랍니다. 하나님께서 지금까지 우리를 위해 행하신 일들과 지금도 행하고 계시는 일들을 발견할 수 있기를 바랍니다.</p>
+    <p class="tgt en">This Christmas, I hope that all of us will have eyes of faith to recognize the hand of God that is with us in our lives. I hope that we can notice what God has already done for us and is still doing.</p>
+  </div>
+
+  <div class="pair">
+    <span class="turn">25</span>
+    <p class="src ko">그리고 아직 이루어지지 않은 소망으로 인해 이미 우리에게 주어진 축복과 기적들을 잊지 않기를 바랍니다.</p>
+    <p class="tgt en">And I hope we won't let hopes that haven't yet been fulfilled make us forget the blessings and miracles we've already received.</p>
+  </div>
+
+  <div class="pair">
+    <span class="turn">26</span>
+    <p class="src ko">형제 자매 여러분, 몰몬경에서 리하이는 사람을 행복하게 하는 탐스러운 열매가 달린 생명나무의 시현을 보았습니다. 그리고 그 열매를 취하여 먹었을 때 그의 영혼은 심히 큰 기쁨으로 가득 찼다고 전했습니다.</p>
+    <p class="tgt en">Brothers and sisters, in the Book of Mormon, Lehi saw a vision of the tree of life, whose fruit was desirable to make one happy. And he said that when he partook of the fruit, it filled his soul with exceedingly great joy.</p>
+  </div>
+
+  <div class="pair">
+    <span class="turn">27</span>
+    <p class="src ko">후에 니파이는 그 생명나무가 하나님의 사랑을 상징하며, 그 사랑이 모든 것 중에서 가장 바랄만 하고 영혼을 가장 기쁘게 하는 것임을 가르쳤습니다. (제1니파이 8:10~12, 11:21~23)</p>
+    <p class="tgt en">Later, Nephi taught that the tree of life represents the love of God, and that this love is the most desirable above all things and the most joyous to the soul. (1 Nephi 8:10–12; 11:21–23)</p>
+  </div>
+
+  <div class="pair">
+    <span class="turn">28</span>
+    <p class="src ko">리하이와 니파이가 경험한 그 큰 기쁨은 오늘날 겸손한 마음으로 하나님을 따르고자 하는 우리 모두도 똑같이 누릴 수 있는 기쁨입니다.</p>
+    <p class="tgt en">That great joy Lehi and Nephi experienced is a joy that all of us who seek to follow God with humble hearts can feel just as fully today.</p>
+  </div>
+
+  <div class="pair">
+    <span class="turn">29</span>
+    <p class="src ko">우리는 그 기쁨을 누리기 위해 우리의 삶이 완벽해질 때까지 기다릴 필요가 없습니다.</p>
+    <p class="tgt en">We don't have to wait until our lives are perfect to feel that joy.</p>
+  </div>
+
+  <div class="pair">
+    <span class="turn">30</span>
+    <p class="src ko">이번 성탄절에는 우리 모두가 머리를 들고 하늘을 바라보며, 우리 삶 속에 함께하시는 구주의 사랑과 은혜를 발견하고 진심으로 감사하며 기뻐할 수 있기를 바랍니다. 겸손히 그분께 나아가 그분을 따르고자 노력하는 우리 모두에게 그분의 은혜는 충분합니다.</p>
+    <p class="tgt en">This Christmas, I hope we can all lift up our heads and look up to the heavens, notice how the Savior's love and grace are with us in our lives, and give thanks and rejoice with all our hearts. His grace is sufficient for all of us who humbly come unto Him and strive to follow Him.</p>
+  </div>
+
+  <div class="pair">
+    <span class="turn">31</span>
+    <p class="src ko">예수 그리스도께서 오셨고, 그분은 살아 계십니다. 그리고 지금도 우리 삶의 가장 작은 부분까지 주관하시며 우리와 함께하고 계십니다.</p>
+    <p class="tgt en">Jesus Christ came, and He lives. And He is still at work in even the smallest details of our lives, and He is with us.</p>
+  </div>
+
+  <div class="pair">
+    <span class="turn">32</span>
+    <p class="src ko">그분으로 인해 우리는 어떠한 상황 속에서도 소망을 품고 기뻐할 이유가 있음을 간증드립니다. 예수 그리스도의 이름으로 말씀드립니다. 아멘.</p>
+    <p class="tgt en">I testify that because of Him, whatever our circumstances, we have reason to hope and to be of good cheer. In the name of Jesus Christ, amen.</p>
+  </div>
+</main>
+
+
+
+<footer class="colophon">
+  <a class="feedback-btn" href="https://forms.gle/i8CmV68v1TwqLGNd6" target="_blank" rel="noopener">Feedback · 의견 보내기</a>
+  <p style="margin:0;"><span class="en">Translated by AI. Use the feedback button to recommend corrections.</span><span class="ko">AI 번역입니다. 수정 사항은 의견 버튼으로 알려 주세요.</span></p>
+</footer>
+</div>
+<script>
+// Language view toggle. Adds a class to <body>; never alters saved content.
+// Preference is remembered in localStorage (per-browser), not written to the file.
+(function () {
+  var bar = document.querySelector(".langbar");
+  if (!bar) return;
+  var btns = bar.querySelectorAll("button[data-lang]");
+  var docEl = document.documentElement;
+  // Feedback link label follows the checked languages.
+  var FB = { en: "Feedback", ko: "의견 보내기", zh: "意见反馈", th: "แสดงความคิดเห็น", de: "Rückmeldung" };
+  var fbBtn = document.querySelector(".feedback-btn");
+  // Reveal an extra-language checkbox only when this talk carries that content.
+  var hasZh = !!document.querySelector("main .zh");
+  var zhBtn = bar.querySelector('button[data-lang="zh"]');
+  if (zhBtn && hasZh) zhBtn.hidden = false;
+  var hasTh = !!document.querySelector("main .th");
+  var thBtn = bar.querySelector('button[data-lang="th"]');
+  if (thBtn && hasTh) thBtn.hidden = false;
+  var hasDe = !!document.querySelector("main .de");
+  var deBtn = bar.querySelector('button[data-lang="de"]');
+  if (deBtn && hasDe) deBtn.hidden = false;
+
+  // Each language is an independent checkbox; any combination may show. At least one
+  // stays on. Native labels (English / 한국어 / 中文 / ไทย) so no one needs language codes.
+  var LANGS = ["en", "ko", "zh", "th", "de"];
+  function apply(active) {
+    LANGS.forEach(function (l) {
+      var on = active.indexOf(l) !== -1;
+      docEl.classList.toggle("show-" + l, on);
+      var b = bar.querySelector('button[data-lang="' + l + '"]');
+      if (b) b.setAttribute("aria-pressed", on ? "true" : "false");
+    });
+    if (fbBtn) {
+      fbBtn.textContent = LANGS
+        .filter(function (l) { return active.indexOf(l) !== -1; })
+        .map(function (l) { return FB[l]; })
+        .join(" · ");
+    }
+    try { localStorage.setItem("talkLangs", JSON.stringify(active)); } catch (e) {}
+  }
+  var active;
+  try { active = JSON.parse(localStorage.getItem("talkLangs")); } catch (e) {}
+  if (!Array.isArray(active) || !active.length) active = ["en", "ko"];
+  active = active.filter(function (l) {
+    return LANGS.indexOf(l) !== -1 && (l !== "zh" || hasZh) && (l !== "th" || hasTh) && (l !== "de" || hasDe);
+  });
+  if (!active.length) active = ["en", "ko"];
+  apply(active);
+  btns.forEach(function (b) {
+    b.addEventListener("click", function () {
+      var l = b.dataset.lang, i = active.indexOf(l);
+      if (i === -1) active.push(l);
+      else if (active.length > 1) active.splice(i, 1); // never turn the last one off
+      apply(active);
+    });
+  });
+
+  // Text-size toggle. Scales the root font-size; everything else is in rem.
+  var sizeBtns = bar.querySelectorAll("button[data-size]");
+  function applySize(size) {
+    document.documentElement.classList.remove("text-lg", "text-xl");
+    if (size === "lg") document.documentElement.classList.add("text-lg");
+    else if (size === "xl") document.documentElement.classList.add("text-xl");
+    sizeBtns.forEach(function (b) {
+      b.setAttribute("aria-pressed", b.dataset.size === size ? "true" : "false");
+    });
+    try { localStorage.setItem("talkSize", size); } catch (e) {}
+  }
+  sizeBtns.forEach(function (b) {
+    b.addEventListener("click", function () { applySize(b.dataset.size); });
+  });
+  var savedSize = "md";
+  try { savedSize = localStorage.getItem("talkSize") || "md"; } catch (e) {}
+  applySize(savedSize);
+
+  // Light/dark toggle. The <head> script already set the class pre-paint; here we
+  // sync the button label and let the reader flip it. Choice is remembered per browser.
+  var themeBtn = bar.querySelector("[data-theme]");
+  function applyTheme(mode) {
+    var dark = mode === "dark";
+    document.documentElement.classList.toggle("dark", dark);
+    if (themeBtn) themeBtn.setAttribute("aria-checked", dark ? "true" : "false");
+    try { localStorage.setItem("talkTheme", mode); } catch (e) {}
+  }
+  if (themeBtn) {
+    themeBtn.addEventListener("click", function () {
+      applyTheme(document.documentElement.classList.contains("dark") ? "light" : "dark");
+    });
+  }
+  applyTheme(document.documentElement.classList.contains("dark") ? "dark" : "light");
+})();
+
+// Tap a paragraph to highlight where you are. One at a time; tap it again to clear.
+// Helps everyone keep their place — congregation following along and the pulpit readers.
+(function () {
+  var main = document.querySelector("main");
+  if (!main) return;
+  main.addEventListener("click", function (e) {
+    if (e.target.closest("a")) return; // let links (flag refs) work normally
+    var pair = e.target.closest(".pair");
+    if (!pair || !main.contains(pair)) return;
+    var wasCurrent = pair.classList.contains("current");
+    main.querySelectorAll(".pair.current").forEach(function (p) { p.classList.remove("current"); });
+    if (!wasCurrent) pair.classList.add("current");
+  });
+})();
+</script>
+</body>
+</html>
